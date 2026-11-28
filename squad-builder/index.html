@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Конструктор отрядов Last Asylum: Plague. Выберите героев и сравните фракционный бонус, выживаемость и урон.">
+  <title>Конструктор отряда · NEW</title>
+  <link rel="stylesheet" href="squad.css">
+  <script type="module" src="squad.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="frame top-inner">
+      <a class="brand" href="../" aria-label="NEW, планировщик Дуэли">NEW</a>
+      <span>Last Asylum: Plague</span>
+      <a class="nav-link" href="../">Планировщик Дуэли</a>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="intro">
+      <h1>Конструктор<br> отряда</h1>
+      <p>Подберите пятерых героев для боя и до трёх в резерв. Бонусы и оценка состава пересчитываются сразу.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="formation panel" aria-labelledby="formation-title">
+        <div class="panel-head">
+          <h2 id="formation-title">Состав отряда</h2>
+          <button class="quiet" type="button" id="clear">Очистить состав</button>
+        </div>
+        <fieldset class="destination">
+          <legend>Куда добавлять героя</legend>
+          <label><input type="radio" name="destination" value="auto" checked> По порядку</label>
+          <label><input type="radio" name="destination" value="squad"> В отряд</label>
+          <label><input type="radio" name="destination" value="bench"> В резерв</label>
+        </fieldset>
+        <div class="formation-part">
+          <h3>Боевой отряд <span id="squad-count"></span></h3>
+          <ul class="slots" id="squad"></ul>
+        </div>
+        <div class="formation-part">
+          <h3>Резерв <span id="bench-count"></span></h3>
+          <ul class="slots bench" id="bench"></ul>
+        </div>
+        <div class="presets">
+          <h3>Готовые составы</h3>
+          <div id="presets" class="chips"></div>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </section>
+
+      <aside class="analytics panel" aria-labelledby="metrics-title">
+        <h2 id="metrics-title">Оценка состава</h2>
+        <dl class="metrics">
+          <div><dt>Бонус фракции</dt><dd id="bonus">0%</dd></div>
+          <div><dt>Индекс состава</dt><dd id="score">0</dd></div>
+          <div><dt>Выживаемость</dt><dd id="survival">0</dd><meter id="survival-meter" min="0" max="6.5" value="0" aria-label="Выживаемость"></meter></div>
+          <div><dt>Урон</dt><dd id="damage">0</dd><meter id="damage-meter" min="0" max="6.5" value="0" aria-label="Урон"></meter></div>
+        </dl>
+        <p id="distribution" class="distribution"></p>
+        <ul id="notes" class="notes"></ul>
+        <details>
+          <summary>Как считается индекс</summary>
+          <p>100 баллов — ориентир для состава из трёх танков и двух героев урона с бонусом фракции 15% и пустым резервом. Уровни, звёзды, снаряжение, позиции и навыки в расчёт не входят.</p>
+          <p>В этой модели бонус фракции начисляется при полном отряде. За сочетания 3+1+1, 3+2, 4+1 и 5 одной фракции начисляется соответственно 5%, 10%, 15% и 20% к здоровью, атаке и защите.</p>
+          <p>Резерв моделирует бонус одного подходящего героя UR от 30-го уровня и 8 звёзд. Добавляйте героя в резерв, если он соответствует этим условиям.</p>
+        </details>
+      </aside>
+    </div>
+
+    <section class="catalogue" aria-labelledby="catalogue-title">
+      <div class="catalogue-head">
+        <h2 id="catalogue-title">Герои</h2>
+        <div id="catalogue-count" aria-live="polite"></div>
+      </div>
+      <div class="filters">
+        <label>Поиск по имени <input type="search" id="search" autocomplete="off" placeholder="Например, Марлена"></label>
+        <label>Фракция <select id="faction" aria-label="Фракция"><option value="">Все фракции</option><option value="warrior">Воины</option><option value="ranger">Рейнджеры</option><option value="warlock">Колдуны</option></select></label>
+        <label>Роль <select id="role" aria-label="Роль"><option value="">Все роли</option><option value="tank">Танки</option><option value="damage">Урон</option><option value="support">Поддержка</option></select></label>
+      </div>
+      <ul id="heroes" class="heroes"></ul>
+    </section>
+
+    <footer>
+      <p>Состав сохраняется в этом браузере.</p>
+      <p><a href="https://kma-alliance.github.io/#/squad-builder">Модель оценки и примеры составов KMA</a> · <a href="https://lastasylum.gg/ru/heroes">Имена героев и правила фракций</a></p>
+    </footer>
+  </main>
+</body>
+</html>
