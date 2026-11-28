@@ -144,7 +144,7 @@ function articlePage(article) {
   if (article.id === 'hero-building') {
     const figure = node('figure', 'hero-poster');
     const poster = node('img', '');
-    const posterUrl = './assets/new-hero-classes.png';
+    const posterUrl = './assets/new-hero-classes.png?v=gear-icons';
     poster.src = posterUrl;
     poster.alt = 'Классы героев NEW. Танку — нагрудник и сапоги, герою урона — меч и перчатки, поддержке — свободные вещи после основного урона.';
     poster.loading = 'lazy';
