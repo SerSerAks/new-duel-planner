@@ -144,14 +144,15 @@ function articlePage(article) {
   if (article.id === 'hero-building') {
     const figure = node('figure', 'hero-poster');
     const poster = node('img', '');
-    const posterUrl = './assets/new-hero-classes.png?v=role-badges';
+    const posterUrl = './assets/new-hero-classes.png?v=madmoo-icons';
     poster.src = posterUrl;
     poster.alt = 'Классы героев NEW. Щит обозначает танка, вспышка — героя урона, колба — поддержку. Танку нужны нагрудник и сапоги, герою урона — меч и перчатки. Поддержка получает свободные вещи, пока не одет главный герой урона.';
     poster.loading = 'lazy';
     const caption = node('figcaption', '');
     const download = anchor('Скачать плакат NEW', posterUrl);
     download.download = 'new-hero-classes.png';
-    caption.append(download);
+    const credit = anchor('Значки ролей с плаката Madmoo', 'https://madmoo.gg/plague/posters');
+    caption.append(download, document.createTextNode(' · '), credit);
     figure.append(poster, caption);
     page.append(figure);
   }
