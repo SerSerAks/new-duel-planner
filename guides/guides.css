@@ -67,3 +67,6 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
   .section-button { padding: 6px 8px; font-size: .9rem; background: var(--bg); }
   .top-inner { gap: 8px; padding-block: 8px; }
 }
+.hero-poster { margin: 22px 0 0; max-width: 560px; }
+.hero-poster img { display: block; width: 100%; height: auto; border-radius: 9px; border: 1px solid var(--border); }
+.hero-poster figcaption { margin-top: 8px; }

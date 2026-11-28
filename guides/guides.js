@@ -141,6 +141,20 @@ function articlePage(article) {
   title.tabIndex = -1;
   page.append(crumb, title, node('p', 'summary', article.description));
   page.append(node('h3', '', 'Что делать'), renderSteps(article));
+  if (article.id === 'hero-building') {
+    const figure = node('figure', 'hero-poster');
+    const poster = node('img', '');
+    const posterUrl = './assets/new-hero-classes.png';
+    poster.src = posterUrl;
+    poster.alt = 'Классы героев NEW. Танку — нагрудник и сапоги, герою урона — меч и перчатки, поддержке — свободные вещи после основного урона.';
+    poster.loading = 'lazy';
+    const caption = node('figcaption', '');
+    const download = anchor('Скачать плакат NEW', posterUrl);
+    download.download = 'new-hero-classes.png';
+    caption.append(download);
+    figure.append(poster, caption);
+    page.append(figure);
+  }
 
   const resources = node('ul', 'links');
   const sourceLinks = [...(links[article.id] || [])];
