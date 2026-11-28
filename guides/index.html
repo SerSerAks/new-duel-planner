@@ -13,13 +13,15 @@
     <div class="frame top-inner">
       <a class="brand" href="./" aria-label="Гайды NEW">NEW</a>
       <span class="game">Last Asylum: Plague</span>
-      <nav aria-label="Инструменты NEW">
+      <nav aria-label="Навигация NEW">
+        <a href="./">Главная</a>
         <a href="../">Дуэль</a>
         <a href="../squad-builder/">Отряды</a>
       </nav>
     </div>
   </header>
   <main class="frame">
+    <div id="home-hero"></div>
     <section class="intro">
       <h1>Гайды по Last Asylum: Plague</h1>
       <p>Как развивать город, готовить отряды и набирать очки в событиях.</p>
@@ -34,6 +36,101 @@
     </div>
     <footer>Справочник игроков NEW · Last Asylum: Plague</footer>
   </main>
+  <template id="home-hero-template">
+    <section class="home-banner">
+      <div class="home-banner-copy">
+        <p class="home-realm">Last Asylum: Plague · Королевство №431</p>
+        <h1>Справочник альянса NEW</h1>
+        <p>Что делать сегодня, как подготовиться к событиям и кого поставить в отряд.</p>
+        <div class="home-actions">
+          <a class="home-primary" href="#/start-here">Впервые в NEW</a>
+          <a href="#/catalogue">Все гайды</a>
+        </div>
+      </div>
+    </section>
+  </template>
+  <template id="home-dashboard-template">
+    <div class="home-view">
+      <section aria-labelledby="home-today">
+        <h2 id="home-today">Сегодня в игре</h2>
+        <div class="home-grid">
+          <div class="home-card home-current">
+            <h3 id="home-phase">Текущий этап Дуэли</h3>
+            <p id="home-phase-tip"></p>
+            <p class="home-muted" id="home-reset"></p>
+            <a href="#/alliance-duel">Гайд по Дуэли</a>
+          </div>
+          <div class="home-card">
+            <h3>Ближайшие открытия</h3>
+            <p id="home-next"></p>
+            <p class="home-muted">Ориентиры по возрасту королевства. Точное время проверяйте в игре.</p>
+            <a href="#/server-timeline">Календарь королевства</a>
+          </div>
+          <div class="home-card">
+            <h3>Подобрать отряд</h3>
+            <p>Сравните роли, бонус фракции, выживаемость и урон.</p>
+            <a href="../squad-builder/">Конструктор отряда</a>
+          </div>
+          <div class="home-card">
+            <h3>Подготовить траты</h3>
+            <p>Введите запасы и узнайте, сколько очков они дадут в нужный день.</p>
+            <a href="../">Планировщик Дуэли</a>
+          </div>
+          <div class="home-card">
+            <h3>Святилище</h3>
+            <p id="home-sanctuary"></p>
+            <a href="#/sanctuary-planner">План развития Святилища</a>
+          </div>
+          <div class="home-card">
+            <h3>События</h3>
+            <p>Какие события повторяются по дням, а какие требуют заявки или выбора сеанса.</p>
+            <a href="#/events-calendar">Обзор событий</a>
+          </div>
+        </div>
+        <details class="home-profile">
+          <summary>Мой игровой профиль</summary>
+          <p class="home-muted">Данные хранятся в этом браузере. Дата запуска меняет прогноз на главной.</p>
+          <form id="home-profile-form">
+            <label>Королевство <input name="realm" type="number" min="1" max="99999" value="431"></label>
+            <label>Дата открытия <input name="opened" type="date" min="2024-01-01" max="2099-12-31" value="2026-11-10"></label>
+            <label>Святилище <input name="sanctuary" type="number" min="1" max="99" placeholder="Уровень"></label>
+            <label>Мощь <input name="power" type="number" min="0" max="9999999999999" step="1"></label>
+            <label>Время сервера <select name="offset"><option value="-2">UTC−2</option><option value="0">UTC</option><option value="2">UTC+2</option><option value="3">UTC+3</option></select></label>
+            <p class="home-muted" id="home-profile-status" role="status"></p>
+          </form>
+        </details>
+      </section>
+
+      <p id="home-stats" class="home-stats"></p>
+
+      <section class="home-section" aria-labelledby="home-notices">
+        <h2 id="home-notices">Объявления NEW</h2>
+        <ul class="home-notices">
+          <li><time datetime="2026-11-28">28 ноября</time><div><a href="#/start-here">Приветствие для новичков</a><p>Где поставить игровой ник в LOLKA и как получить доступ к гайдам и расписанию.</p></div></li>
+          <li><time datetime="2026-11-28">28 ноября</time><div><a href="#/alliance-duel">Подготовка к Дуэли</a><p>Что отложить на каждый день, когда забирать готовые стройки и задания Сокола.</p></div></li>
+        </ul>
+        <p class="home-muted">Подтверждённые слоты и назначения публикуем в LOLKA. В LOLKA откройте <strong>#расписание-ивентов</strong>.</p>
+      </section>
+
+      <section class="home-section" aria-labelledby="home-codes-title">
+        <h2 id="home-codes-title">Промокоды</h2>
+        <p class="home-muted">Сверено по двум открытым спискам 28 ноября 2026 года. Доступность для вашего аккаунта покажет игра.</p>
+        <ul class="home-codes" id="home-codes"></ul>
+        <p id="home-copy-status" class="home-muted" role="status"></p>
+        <a href="#/gift-codes">Как активировать код</a>
+        <details class="references">
+          <summary>Источники списка</summary>
+          <ul class="links"><li><a href="https://lastasylum.gg/en/codes">LastAsylum.gg</a></li><li><a href="https://lastasylumbuilder.com/codes/">Last Asylum Builder</a></li></ul>
+        </details>
+      </section>
+
+      <section class="home-section" aria-labelledby="home-week-title">
+        <h2 id="home-week-title">Дуэль по дням недели</h2>
+        <p class="home-muted">День выделен по выбранному серверному времени. Перед тратами проверьте «Тему дня» в игре.</p>
+        <ol id="home-week" class="home-week"></ol>
+      </section>
+    </div>
+  </template>
   <template id="welcome-article">
     <div class="welcome-copy">
       <section aria-labelledby="welcome-about">

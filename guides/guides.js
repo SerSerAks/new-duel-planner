@@ -1,6 +1,7 @@
 import { articles, extraSearch, links, sections } from './articles.mjs';
 import { additions } from './details.mjs';
 import { plannerFor } from './planners.mjs';
+import { mountHome } from './home.mjs';
 
 const get = id => document.getElementById(id);
 const results = get('results');
@@ -10,6 +11,7 @@ const byId = new Map(articles.map(article => [article.id, article]));
 const normal = text => text.toLocaleLowerCase('ru').replaceAll('ё', 'е').normalize('NFC');
 const checkKey = 'new-guide-checklist';
 let selectedSection = '';
+let stopHome;
 let checklist = loadChecklist();
 
 function loadChecklist() {
@@ -43,7 +45,7 @@ function sectionMenu() {
     button.addEventListener('click', () => {
       selectedSection = id;
       search.value = '';
-      if (location.hash) location.hash = '';
+      if (route() !== 'catalogue') location.hash = '/catalogue';
       else draw();
     });
     return button;
@@ -207,6 +209,11 @@ function route() {
 function draw(focusArticle = false) {
   const id = route();
   const article = byId.get(id);
+  const showHome = !id && !selectedSection && !search.value.trim();
+  const hero = get('home-hero');
+  stopHome?.();
+  stopHome = undefined;
+  hero.replaceChildren();
   for (const button of buttons) {
     button.setAttribute('aria-pressed', String(button.dataset.section === (article?.section || selectedSection)));
   }
@@ -216,8 +223,13 @@ function draw(focusArticle = false) {
     if (focusArticle) results.querySelector('h2').focus();
   } else {
     const pages = catalogue();
-    if (id) pages.unshift(node('p', 'empty', 'Страница не найдена. Выберите гайд ниже.'));
-    results.replaceChildren(...pages);
+    if (id && id !== 'catalogue') pages.unshift(node('p', 'empty', 'Страница не найдена. Выберите гайд ниже.'));
+    if (showHome) {
+      hero.append(get('home-hero-template').content.cloneNode(true));
+      results.replaceChildren(get('home-dashboard-template').content.cloneNode(true));
+      stopHome = mountHome(results, articles.length, sections.length);
+      results.append(...pages);
+    } else results.replaceChildren(...pages);
   }
 }
 
