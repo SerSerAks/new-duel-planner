@@ -1,11 +1,12 @@
 import { articles, extraSearch, links, sections } from './articles.mjs';
+import { additions } from './details.mjs';
+import { plannerFor } from './planners.mjs';
 
 const get = id => document.getElementById(id);
 const results = get('results');
 const search = get('search');
 const sectionTitles = new Map(sections);
 const byId = new Map(articles.map(article => [article.id, article]));
-const kma = 'https://kma-alliance.github.io/#/';
 const normal = text => text.toLocaleLowerCase('ru').replaceAll('ё', 'е').normalize('NFC');
 const checkKey = 'new-guide-checklist';
 let selectedSection = '';
@@ -53,7 +54,8 @@ function visibleArticles() {
   const terms = normal(search.value).trim().split(/\s+/).filter(Boolean);
   return articles.filter(article => {
     if (selectedSection && selectedSection !== article.section) return false;
-    const text = normal([article.title, article.description, ...article.steps, article.id, extraSearch[article.id] || ''].join(' '));
+    const details = additions.get(article.id).sections.flat();
+    const text = normal([article.title, article.description, ...article.steps, ...details, article.id, extraSearch[article.id] || ''].join(' '));
     return terms.every(term => text.includes(term));
   });
 }
@@ -157,28 +159,36 @@ function articlePage(article) {
     page.append(figure);
   }
 
-  const resources = node('ul', 'links');
-  const sourceLinks = [...(links[article.id] || [])];
-  if (!sourceLinks.some(([, url]) => url === kma + article.id)) {
-    sourceLinks.push(['Материал KMA по теме', kma + article.id]);
+  const extra = additions.get(article.id);
+  for (const [heading, text] of extra.sections) {
+    page.append(node('h3', '', heading), node('p', 'article-copy', text));
   }
-  for (const [label, href] of sourceLinks) {
-    const item = node('li', '');
-    item.append(anchor(label, href));
-    resources.append(item);
-  }
-  page.append(node('h3', '', 'Источники и инструменты'), resources);
-  const related = articles.filter(other => other.section === article.section && other.id !== article.id).slice(0, 3);
-  if (related.length) {
-    const list = node('ul', 'links');
-    for (const other of related) {
-      const li = node('li', '');
-      li.append(anchor(other.title, '#/' + other.id));
-      list.append(li);
-    }
-    page.append(node('h3', '', 'В этом разделе'), list);
+  const planner = plannerFor(article.id);
+  if (planner) page.append(planner);
+
+  const resources = links[article.id] || [];
+  const onSite = resources.filter(([, href]) => !href.startsWith('https://'));
+  if (onSite.length) page.append(node('h3', '', 'Инструменты и материалы NEW'), linkList(onSite));
+  const related = extra.related.map(id => [byId.get(id).title, '#/' + id]);
+  page.append(node('h3', '', 'Читайте также в NEW'), linkList(related));
+
+  const sources = resources.filter(([, href]) => href.startsWith('https://'));
+  if (sources.length) {
+    const details = node('details', 'references');
+    details.append(node('summary', '', 'Дополнительные источники'), linkList(sources));
+    page.append(details);
   }
   return page;
+}
+
+function linkList(entries) {
+  const list = node('ul', 'links');
+  for (const [label, href] of entries) {
+    const item = node('li', '');
+    item.append(anchor(label, href));
+    list.append(item);
+  }
+  return list;
 }
 
 const buttons = sectionMenu();

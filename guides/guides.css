@@ -70,3 +70,12 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .hero-poster { margin: 22px 0 0; max-width: 560px; }
 .hero-poster img { display: block; width: 100%; height: auto; border-radius: 9px; border: 1px solid var(--border); }
 .hero-poster figcaption { margin-top: 8px; }
+.article-copy { line-height: 1.65; }
+.references { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 13px; color: var(--muted); }
+.references summary { cursor: pointer; margin-bottom: 9px; }
+.inline-planner { display: grid; gap: 12px; margin: 20px 0; padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel); }
+.inline-planner h3 { margin: 0; }
+.inline-planner p { color: var(--muted); line-height: 1.5; }
+.inline-planner label { display: grid; justify-items: start; gap: 6px; }
+.inline-planner input { font: inherit; min-height: 42px; max-width: 100%; padding: 8px; border: 1px solid #68776f; border-radius: 5px; color: var(--text); background: var(--bg); }
+.inline-planner output { color: var(--gold); line-height: 1.5; }
