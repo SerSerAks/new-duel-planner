@@ -1,0 +1,202 @@
+import { articles, extraSearch, links, sections } from './articles.mjs';
+
+const get = id => document.getElementById(id);
+const results = get('results');
+const search = get('search');
+const sectionTitles = new Map(sections);
+const byId = new Map(articles.map(article => [article.id, article]));
+const kma = 'https://kma-alliance.github.io/#/';
+const normal = text => text.toLocaleLowerCase('ru').replaceAll('ё', 'е').normalize('NFC');
+const checkKey = 'new-guide-checklist';
+let selectedSection = '';
+let checklist = loadChecklist();
+
+function loadChecklist() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(checkKey));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+function node(tag, className, text) {
+  const item = document.createElement(tag);
+  if (className) item.className = className;
+  if (text !== undefined) item.textContent = text;
+  return item;
+}
+
+function anchor(label, href, className) {
+  const item = node('a', className, label);
+  item.href = href;
+  return item;
+}
+
+function sectionMenu() {
+  return [['', 'Все гайды'], ...sections].map(([id, title]) => {
+    const button = node('button', 'section-button', title);
+    button.type = 'button';
+    button.dataset.section = id;
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', () => {
+      selectedSection = id;
+      search.value = '';
+      if (location.hash) location.hash = '';
+      else draw();
+    });
+    return button;
+  });
+}
+
+function visibleArticles() {
+  const terms = normal(search.value).trim().split(/\s+/).filter(Boolean);
+  return articles.filter(article => {
+    if (selectedSection && selectedSection !== article.section) return false;
+    const text = normal([article.title, article.description, ...article.steps, article.id, extraSearch[article.id] || ''].join(' '));
+    return terms.every(term => text.includes(term));
+  });
+}
+
+function catalogue() {
+  const matches = visibleArticles();
+  const heading = node('h2', 'view-title', selectedSection ? sectionTitles.get(selectedSection) : 'Все гайды');
+  const count = node('p', 'count', 'Найдено ' + matches.length + ' из ' + articles.length);
+  count.setAttribute('role', 'status');
+  if (!matches.length) return [heading, count, node('p', 'empty', 'По этому запросу ничего не найдено. Попробуйте другое название или выберите «Все гайды».')];
+
+  const groups = sections.flatMap(([id, label]) => {
+    const matching = matches.filter(article => article.section === id);
+    if (!matching.length) return [];
+    const group = node('section', 'group');
+    if (!selectedSection) group.append(node('h3', 'group-title', label));
+    const list = node('ul', 'listing');
+    for (const article of matching) {
+      const item = node('li', 'listing-item');
+      const link = anchor(article.title, '#/' + article.id, 'entry-link');
+      const card = node('div', 'entry-content');
+      card.append(link, node('p', '', article.description));
+      item.append(card);
+      list.append(item);
+    }
+    group.append(list);
+    return [group];
+  });
+  return [heading, count, ...groups];
+}
+
+function renderSteps(article) {
+  const ordered = node('ol', 'steps');
+  if (article.id !== 'daily-checklist') {
+    ordered.append(...article.steps.map(step => node('li', '', step)));
+    return ordered;
+  }
+
+  const state = node('p', 'check-state');
+  const reset = node('button', 'reset', 'Снять отметки');
+  reset.type = 'button';
+  const save = () => {
+    try {
+      localStorage.setItem(checkKey, JSON.stringify(checklist));
+      state.textContent = 'Отмечено ' + checklist.filter(Boolean).length + ' из ' + article.steps.length;
+    } catch {
+      state.textContent = 'Отметки сохраняются до закрытия страницы.';
+    }
+  };
+  const boxes = article.steps.map((step, index) => {
+    const item = node('li', '');
+    const label = node('label', 'check');
+    const checkbox = node('input', '');
+    checkbox.type = 'checkbox';
+    checkbox.checked = Boolean(checklist[index]);
+    checkbox.addEventListener('change', () => {
+      checklist[index] = checkbox.checked;
+      save();
+    });
+    label.append(checkbox, document.createTextNode(step));
+    item.append(label);
+    ordered.append(item);
+    return checkbox;
+  });
+  reset.addEventListener('click', () => {
+    checklist = [];
+    boxes.forEach(box => { box.checked = false; });
+    save();
+  });
+  const wrap = node('div', '');
+  state.setAttribute('role', 'status');
+  state.textContent = 'Отмечено ' + boxes.filter(box => box.checked).length + ' из ' + boxes.length;
+  wrap.append(ordered, reset, state);
+  return wrap;
+}
+
+function articlePage(article) {
+  const page = node('article', 'article');
+  const crumb = anchor('Все гайды', '#/', 'crumb');
+  crumb.addEventListener('click', () => {
+    selectedSection = '';
+    search.value = '';
+  });
+  const title = node('h2', 'article-title', article.title);
+  title.tabIndex = -1;
+  page.append(crumb, title, node('p', 'summary', article.description));
+  page.append(node('h3', '', 'Что делать'), renderSteps(article));
+
+  const resources = node('ul', 'links');
+  const sourceLinks = [...(links[article.id] || [])];
+  if (!sourceLinks.some(([, url]) => url === kma + article.id)) {
+    sourceLinks.push(['Материал KMA по теме', kma + article.id]);
+  }
+  for (const [label, href] of sourceLinks) {
+    const item = node('li', '');
+    item.append(anchor(label, href));
+    resources.append(item);
+  }
+  page.append(node('h3', '', 'Источники и инструменты'), resources);
+  const related = articles.filter(other => other.section === article.section && other.id !== article.id).slice(0, 3);
+  if (related.length) {
+    const list = node('ul', 'links');
+    for (const other of related) {
+      const li = node('li', '');
+      li.append(anchor(other.title, '#/' + other.id));
+      list.append(li);
+    }
+    page.append(node('h3', '', 'В этом разделе'), list);
+  }
+  return page;
+}
+
+const buttons = sectionMenu();
+get('sections').append(...buttons);
+
+function route() {
+  return location.hash.replace(/^#\/?/, '');
+}
+
+function draw(focusArticle = false) {
+  const id = route();
+  const article = byId.get(id);
+  for (const button of buttons) {
+    button.setAttribute('aria-pressed', String(button.dataset.section === (article?.section || selectedSection)));
+  }
+  document.title = article ? article.title + ' · Гайды NEW' : 'Гайды Last Asylum: Plague · NEW';
+  if (article) {
+    results.replaceChildren(articlePage(article));
+    if (focusArticle) results.querySelector('h2').focus();
+  } else {
+    const pages = catalogue();
+    if (id) pages.unshift(node('p', 'empty', 'Страница не найдена. Выберите гайд ниже.'));
+    results.replaceChildren(...pages);
+  }
+}
+
+search.addEventListener('input', () => {
+  selectedSection = '';
+  if (route()) history.replaceState(null, '', location.pathname + location.search);
+  draw();
+});
+window.addEventListener('hashchange', () => {
+  draw(true);
+  window.scrollTo(0, 0);
+});
+draw();
