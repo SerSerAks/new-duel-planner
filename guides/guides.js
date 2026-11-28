@@ -144,9 +144,9 @@ function articlePage(article) {
   if (article.id === 'hero-building') {
     const figure = node('figure', 'hero-poster');
     const poster = node('img', '');
-    const posterUrl = './assets/new-hero-classes.png?v=gear-icons';
+    const posterUrl = './assets/new-hero-classes.png?v=role-badges';
     poster.src = posterUrl;
-    poster.alt = 'Классы героев NEW. Танку — нагрудник и сапоги, герою урона — меч и перчатки, поддержке — свободные вещи после основного урона.';
+    poster.alt = 'Классы героев NEW. Щит обозначает танка, вспышка — героя урона, колба — поддержку. Танку нужны нагрудник и сапоги, герою урона — меч и перчатки. Поддержка получает свободные вещи, пока не одет главный герой урона.';
     poster.loading = 'lazy';
     const caption = node('figcaption', '');
     const download = anchor('Скачать плакат NEW', posterUrl);
