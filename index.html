@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Русский калькулятор Дуэли альянсов Last Asylum: Plague. План на шесть дней и расчёт очков для королевства №431.">
+<title>Дуэль альянсов — планировщик NEW</title>
+<link rel="stylesheet" href="style.css">
+<script src="planner.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="wrap mast-inner"><span class="mark">NEW</span><span>Last Asylum: Plague</span><span class="realm">Королевство №431</span></div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Дуэль альянсов</h1>
+    <p>Выберите день и внесите то, что планируете потратить. Калькулятор покажет, сколько очков это даст.</p>
+  </section>
+  <nav id="days" aria-label="Дни дуэли"></nav>
+  <div class="layout">
+    <section class="sheet" aria-labelledby="day-title">
+      <header class="day-head"><h2 id="day-title"></h2><p id="preparation"></p></header>
+      <div class="fields-head" aria-hidden="true"><span>Действие</span><span>Количество</span></div>
+      <form id="actions" aria-label="Действия дня"></form>
+    </section>
+    <aside class="score" aria-labelledby="score-label">
+      <h2 id="score-label">Очки за день</h2>
+      <output id="points" aria-live="polite">0</output>
+      <div class="goal">
+        <label for="target">Цель на день</label>
+        <input id="target" type="number" inputmode="numeric" min="0" step="1" max="100000000" placeholder="Порог сундука из игры">
+        <progress id="progress" value="0" max="1" aria-label="Прогресс к цели" hidden></progress>
+        <p id="difference" aria-live="polite"></p>
+      </div>
+      <div class="week"><span>Запланировано за неделю</span><strong id="total">0</strong></div>
+      <button type="button" id="clear" class="clear">Очистить этот день</button>
+      <p class="saving" id="saving">Ввод сохраняется в этом браузере.</p>
+    </aside>
+  </div>
+  <footer>
+    <p>Коэффициенты взяты из «Темы дня» королевства №431. Очки считаются по доступным строкам, общая сумма в игре может отличаться. Перед тратами сверяйте текущий этап и порог награды в игре.</p>
+    <p><a href="https://kma-alliance.github.io/#/duel-planner">Планировщик KMA</a> · <a href="https://lastasylum.gg/en/events/alliance-duel">Справочник по этапам</a></p>
+  </footer>
+</main>
+</body>
+</html>
