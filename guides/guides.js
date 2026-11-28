@@ -2,6 +2,7 @@ import { articles, extraSearch, links, sections } from './articles.mjs';
 import { additions } from './details.mjs';
 import { plannerFor } from './planners.mjs';
 import { mountHome } from './home.mjs';
+import { mountProfile, profileAdvisory } from './profile.mjs';
 
 const get = id => document.getElementById(id);
 const results = get('results');
@@ -150,6 +151,9 @@ function articlePage(article) {
     page.append(node('h3', '', 'Что почитать дальше'), linkList(related));
     return page;
   }
+  if (article.id === 'my-account') mountProfile(page);
+  const advisory = profileAdvisory(article.id);
+  if (advisory) page.append(advisory);
   page.append(node('h3', '', 'Что делать'), renderSteps(article));
   if (article.id === 'hero-building') {
     const figure = node('figure', 'hero-poster');

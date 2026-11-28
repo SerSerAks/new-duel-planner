@@ -99,12 +99,6 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .home-card p, .home-section p { line-height: 1.48; margin: 7px 0; }
 .home-muted { color: var(--muted); font-size: .9rem; }
 .home-stats { color: var(--muted); margin: 20px 0; }
-.home-profile { background: var(--panel); border: 1px solid var(--border); padding: 12px; border-radius: 7px; margin-top: 9px; }
-.home-profile summary { cursor: pointer; }
-.home-profile p { margin-top: 7px; }
-.home-profile form { margin-top: 10px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); align-items: end; }
-.home-profile label { display: grid; gap: 4px; font-size: .9rem; }
-.home-profile input, .home-profile select { min-width: 0; width: 100%; padding: 8px; border: 1px solid #68776f; border-radius: 5px; background: var(--bg); color: var(--text); font: inherit; }
 .home-section { margin-top: 27px; }
 .home-notices, .home-week { list-style: none; padding: 0; margin: 9px 0; }
 .home-notices li, .home-week li { display: grid; grid-template-columns: minmax(105px, 1fr) 4fr; gap: 10px; padding: 10px 8px; border-bottom: 1px solid var(--border); }
@@ -120,3 +114,14 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
   .home-grid { grid-template-columns: 1fr; }
   .home-notices li, .home-week li { grid-template-columns: 1fr; gap: 4px; }
 }
+.profile-edit p, .profile-advisory p { line-height: 1.55; }
+.profile-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 11px; margin: 15px 0; }
+.profile-fields label { display: grid; gap: 6px; align-content: end; }
+.profile-fields input, .profile-fields select { width: 100%; min-width: 0; min-height: 43px; padding: 8px; border: 1px solid #68776f; border-radius: 5px; background: var(--panel); color: var(--text); font: inherit; }
+.profile-check { display: block; margin-bottom: 14px; }
+.profile-check input { accent-color: var(--gold); }
+.profile-edit button { border: 0; }
+#profile-status { margin-top: 7px; color: var(--muted); }
+#profile-result h4 { margin: 0; }
+.profile-advisory { background: var(--panel); border-left: 2px solid var(--gold); margin: 15px 0; padding: 12px; }
+.profile-advisory p { margin: 5px 0; }

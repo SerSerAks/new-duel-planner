@@ -1,7 +1,6 @@
 import { calendarDate, milestones } from './planners.mjs';
 
-const key = 'new-home-profile-v1';
-const clocks = { '-2': 'UTC−2', 0: 'UTC', 2: 'UTC+2', 3: 'UTC+3' };
+import { offsets, readProfile, serverClock } from './profile-store.mjs';
 const dateFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 const localTime = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' });
 const number = new Intl.NumberFormat('ru-RU');
@@ -21,12 +20,6 @@ export const week = [
 ];
 
 const dayMs = 86400000;
-const hourMs = 3600000;
-export function serverClock(now, offset) {
-  const local = new Date(now.getTime() + offset * hourMs);
-  const nextReset = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + 1) - offset * hourMs;
-  return { weekday: (local.getUTCDay() + 6) % 7, nextReset, local };
-}
 
 export function upcomingMilestone(opened, localDay) {
   const opening = calendarDate(opened, 1);
@@ -43,32 +36,9 @@ function countdown(ms) {
     .map(unit => String(unit).padStart(2, '0')).join(':');
 }
 
-function readProfile() {
-  try {
-    return JSON.parse(localStorage.getItem(key)) || {};
-  } catch {
-    return {};
-  }
-}
-
 export function mountHome(root, articleCount, sectionCount) {
   const get = id => root.querySelector('#' + id);
-  const form = get('home-profile-form');
   const profile = readProfile();
-  for (const input of form.elements) {
-    if (Object.hasOwn(profile, input.name)) input.value = profile[input.name];
-  }
-  form.addEventListener('submit', event => event.preventDefault());
-  form.addEventListener('input', () => {
-    if (!form.checkValidity()) return;
-    try {
-      localStorage.setItem(key, JSON.stringify(Object.fromEntries(new FormData(form))));
-      get('home-profile-status').textContent = 'Профиль сохранён.';
-    } catch {
-      get('home-profile-status').textContent = 'Браузер не разрешил сохранить данные.';
-    }
-    update();
-  });
 
   const rows = week.map(([name, phase, tip]) => {
     const line = document.createElement('li');
@@ -108,20 +78,20 @@ export function mountHome(root, articleCount, sectionCount) {
 
   function update() {
     const now = new Date();
-    const offset = Number(form.elements.offset.value || '-2');
+    const offset = profile.offset;
     const clock = serverClock(now, offset);
     const [weekday, phase, tip] = week[clock.weekday];
     get('home-phase').textContent = weekday + ' · ' + phase;
     get('home-phase-tip').textContent = tip;
     get('home-reset').textContent = 'До расчётного сброса ' + countdown(clock.nextReset - now) +
-      ' · ' + localTime.format(clock.nextReset) + ' по местному времени (' + clocks[offset] + ' сервер).';
+      ' · ' + localTime.format(clock.nextReset) + ' по местному времени (' + (offsets[offset] || offsets['-2']) + ' сервер).';
     rows.forEach((row, index) => {
       if (index === clock.weekday) row.setAttribute('aria-current', 'date');
       else row.removeAttribute('aria-current');
     });
-    const opened = form.elements.opened.value;
+    const opened = profile.opened;
     const forecast = upcomingMilestone(opened, clock.local);
-    const realm = form.elements.realm.value || '431';
+    const realm = profile.realm || '431';
     let text = 'Королевство №' + realm + '. ';
     if (forecast?.age > 0) {
       text += 'День ' + number.format(forecast.age) + '. ';
@@ -133,8 +103,8 @@ export function mountHome(root, articleCount, sectionCount) {
       } else text += 'Проверьте дальнейшие открытия в Монументе.';
     } else text += 'Проверьте дату открытия в профиле.';
     get('home-next').textContent = text;
-    const sanctuary = Number(form.elements.sanctuary.value);
-    const power = form.elements.power.value;
+    const sanctuary = Number(profile.sanctuary);
+    const power = profile.power;
     const progress = sanctuary ? 'Текущий уровень — ' + number.format(sanctuary) + '. ' : '';
     const strength = power ? 'Мощь — ' + number.format(Number(power)) + '. ' : '';
     get('home-sanctuary').textContent = progress + strength +

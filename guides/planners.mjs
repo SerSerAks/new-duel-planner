@@ -1,3 +1,5 @@
+import { readProfile } from './profile-store.mjs';
+
 function field(label, options) {
   const wrapper = document.createElement('label');
   wrapper.append(label);
@@ -66,7 +68,8 @@ export const milestones = [
 function serverPlanner() {
   const panel = document.createElement('section');
   panel.className = 'inline-planner';
-  const date = field('Дата открытия королевства', { type: 'date', value: '2026-11-10', min: '2024-01-01', max: '2099-12-31' });
+  const profile = readProfile();
+  const date = field('Дата открытия королевства', { type: 'date', value: profile.opened, min: '2024-01-01', max: '2099-12-31' });
   const list = document.createElement('ul');
   list.className = 'steps';
   list.setAttribute('aria-live', 'polite');
@@ -88,7 +91,9 @@ function serverPlanner() {
       return item;
     }));
   }
-  panel.append(heading('Календарь по дате открытия'), date.wrapper, list);
+  const origin = document.createElement('p');
+  origin.textContent = 'Королевство из профиля — №' + (profile.realm || '—') + '. Дату можно изменить для разового расчёта.';
+  panel.append(heading('Календарь по дате открытия'), origin, date.wrapper, list);
   date.input.addEventListener('input', update);
   update();
   return panel;

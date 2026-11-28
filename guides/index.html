@@ -15,6 +15,7 @@
       <span class="game">Last Asylum: Plague</span>
       <nav aria-label="Навигация NEW">
         <a href="./">Главная</a>
+        <a href="#/my-account">Мой профиль</a>
         <a href="../">Дуэль</a>
         <a href="../squad-builder/">Отряды</a>
       </nav>
@@ -87,18 +88,7 @@
             <a href="#/events-calendar">Обзор событий</a>
           </div>
         </div>
-        <details class="home-profile">
-          <summary>Мой игровой профиль</summary>
-          <p class="home-muted">Данные хранятся в этом браузере. Дата запуска меняет прогноз на главной.</p>
-          <form id="home-profile-form">
-            <label>Королевство <input name="realm" type="number" min="1" max="99999" value="431"></label>
-            <label>Дата открытия <input name="opened" type="date" min="2024-01-01" max="2099-12-31" value="2026-11-10"></label>
-            <label>Святилище <input name="sanctuary" type="number" min="1" max="99" placeholder="Уровень"></label>
-            <label>Мощь <input name="power" type="number" min="0" max="9999999999999" step="1"></label>
-            <label>Время сервера <select name="offset"><option value="-2">UTC−2</option><option value="0">UTC</option><option value="2">UTC+2</option><option value="3">UTC+3</option></select></label>
-            <p class="home-muted" id="home-profile-status" role="status"></p>
-          </form>
-        </details>
+        <p class="home-profile"><a href="#/my-account">Настроить мой игровой профиль</a></p>
       </section>
 
       <p id="home-stats" class="home-stats"></p>
@@ -130,6 +120,36 @@
         <ol id="home-week" class="home-week"></ol>
       </section>
     </div>
+  </template>
+  <template id="profile-template">
+    <section class="profile-edit" aria-labelledby="profile-details-title">
+      <h3 id="profile-details-title">Данные из игры</h3>
+      <p>Введите уровни зданий и мощь первого отряда. Чтобы получить дату открытия, можно указать текущий день из Монумента. Профиль хранится в этом браузере.</p>
+      <form id="profile-form">
+        <div class="profile-fields">
+          <label>Королевство <input name="realm" type="number" min="1" max="99999" inputmode="numeric"></label>
+          <label>Дата открытия <input name="opened" type="date" min="2024-01-01" max="2099-12-31"></label>
+          <label>День королевства <input name="age" type="number" min="1" max="5000" inputmode="numeric"></label>
+          <label>Время сервера <select name="offset"><option value="-2">UTC−2</option><option value="0">UTC</option><option value="2">UTC+2</option><option value="3">UTC+3</option></select></label>
+          <label>Святилище <input name="sanctuary" type="number" min="1" max="30" inputmode="numeric"></label>
+          <label>Самый высокий Полигон <input name="grounds" type="number" min="1" max="30" inputmode="numeric"></label>
+          <label>Лаборатория <input name="lab" type="number" min="0" max="30" inputmode="numeric"></label>
+          <label>Мощь первого отряда <input name="squad" type="number" min="0" max="9999999999999" inputmode="numeric"></label>
+          <label>Общая мощь <input name="power" type="number" min="0" max="9999999999999" inputmode="numeric"></label>
+          <label>Основная фракция <select name="faction"><option value="">Не указана</option><option value="warrior">Воин</option><option value="ranger">Рейнджер</option><option value="warlock">Колдун</option></select></label>
+          <label>VIP <input name="vip" type="number" min="0" max="20" inputmode="numeric"></label>
+        </div>
+        <label class="profile-check"><input name="t10" type="checkbox"> T10 уже открыт в игре</label>
+        <button class="home-primary" type="submit">Сохранить профиль</button>
+        <p id="profile-status" role="status"></p>
+      </form>
+    </section>
+    <section aria-labelledby="profile-summary-title">
+      <h3 id="profile-summary-title">Что показывает профиль</h3>
+      <p id="profile-realm" class="article-copy"></p>
+      <div id="profile-result" class="home-grid"></div>
+      <p class="article-copy"><a href="#/server-timeline">Календарь моего королевства</a></p>
+    </section>
   </template>
   <template id="welcome-article">
     <div class="welcome-copy">
