@@ -142,6 +142,12 @@ function articlePage(article) {
   const title = node('h2', 'article-title', article.title);
   title.tabIndex = -1;
   page.append(crumb, title, node('p', 'summary', article.description));
+  if (article.id === 'start-here') {
+    page.append(get('welcome-article').content.cloneNode(true));
+    const related = additions.get(article.id).related.map(id => [byId.get(id).title, '#/' + id]);
+    page.append(node('h3', '', 'Что почитать дальше'), linkList(related));
+    return page;
+  }
   page.append(node('h3', '', 'Что делать'), renderSteps(article));
   if (article.id === 'hero-building') {
     const figure = node('figure', 'hero-poster');
