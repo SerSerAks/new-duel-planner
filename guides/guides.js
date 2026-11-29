@@ -2,6 +2,7 @@ import { articles, extraSearch, links, sections } from './articles.mjs';
 import { additions } from './details.mjs';
 import { plannerFor } from './planners.mjs';
 import { mountHome } from './home.mjs';
+import { mountChecklist } from './checklist.mjs';
 import { mountProfile, profileAdvisory } from './profile.mjs';
 
 const get = id => document.getElementById(id);
@@ -10,19 +11,8 @@ const search = get('search');
 const sectionTitles = new Map(sections);
 const byId = new Map(articles.map(article => [article.id, article]));
 const normal = text => text.toLocaleLowerCase('ru').replaceAll('ё', 'е').normalize('NFC');
-const checkKey = 'new-guide-checklist';
 let selectedSection = '';
-let stopHome;
-let checklist = loadChecklist();
-
-function loadChecklist() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(checkKey));
-    return Array.isArray(saved) ? saved : [];
-  } catch {
-    return [];
-  }
-}
+let stopPage;
 
 function node(tag, className, text) {
   const item = document.createElement(tag);
@@ -92,47 +82,8 @@ function catalogue() {
 
 function renderSteps(article) {
   const ordered = node('ol', 'steps');
-  if (article.id !== 'daily-checklist') {
-    ordered.append(...article.steps.map(step => node('li', '', step)));
-    return ordered;
-  }
-
-  const state = node('p', 'check-state');
-  const reset = node('button', 'reset', 'Снять отметки');
-  reset.type = 'button';
-  const save = () => {
-    try {
-      localStorage.setItem(checkKey, JSON.stringify(checklist));
-      state.textContent = 'Отмечено ' + checklist.filter(Boolean).length + ' из ' + article.steps.length;
-    } catch {
-      state.textContent = 'Отметки сохраняются до закрытия страницы.';
-    }
-  };
-  const boxes = article.steps.map((step, index) => {
-    const item = node('li', '');
-    const label = node('label', 'check');
-    const checkbox = node('input', '');
-    checkbox.type = 'checkbox';
-    checkbox.checked = Boolean(checklist[index]);
-    checkbox.addEventListener('change', () => {
-      checklist[index] = checkbox.checked;
-      save();
-    });
-    label.append(checkbox, document.createTextNode(step));
-    item.append(label);
-    ordered.append(item);
-    return checkbox;
-  });
-  reset.addEventListener('click', () => {
-    checklist = [];
-    boxes.forEach(box => { box.checked = false; });
-    save();
-  });
-  const wrap = node('div', '');
-  state.setAttribute('role', 'status');
-  state.textContent = 'Отмечено ' + boxes.filter(box => box.checked).length + ' из ' + boxes.length;
-  wrap.append(ordered, reset, state);
-  return wrap;
+  ordered.append(...article.steps.map(step => node('li', '', step)));
+  return ordered;
 }
 
 function articlePage(article) {
@@ -149,6 +100,12 @@ function articlePage(article) {
     page.append(get('welcome-article').content.cloneNode(true));
     const related = additions.get(article.id).related.map(id => [byId.get(id).title, '#/' + id]);
     page.append(node('h3', '', 'Что почитать дальше'), linkList(related));
+    return page;
+  }
+  if (article.id === 'daily-checklist') {
+    stopPage = mountChecklist(page);
+    const related = ['first-week', 'covert-falcon', 'arena', 'time-zones'].map(id => [byId.get(id).title, '#/' + id]);
+    page.append(node('h3', '', 'Читайте также в NEW'), linkList(related));
     return page;
   }
   if (article.id === 'my-account') mountProfile(page);
@@ -215,8 +172,8 @@ function draw(focusArticle = false) {
   const article = byId.get(id);
   const showHome = !id && !selectedSection && !search.value.trim();
   const hero = get('home-hero');
-  stopHome?.();
-  stopHome = undefined;
+  stopPage?.();
+  stopPage = undefined;
   hero.replaceChildren();
   for (const button of buttons) {
     button.setAttribute('aria-pressed', String(button.dataset.section === (article?.section || selectedSection)));
@@ -231,7 +188,7 @@ function draw(focusArticle = false) {
     if (showHome) {
       hero.append(get('home-hero-template').content.cloneNode(true));
       results.replaceChildren(get('home-dashboard-template').content.cloneNode(true));
-      stopHome = mountHome(results, articles.length, sections.length);
+      stopPage = mountHome(results, articles.length, sections.length);
       results.append(...pages);
     } else results.replaceChildren(...pages);
   }

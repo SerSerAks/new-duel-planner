@@ -16,6 +16,7 @@
       <nav aria-label="Навигация NEW">
         <a href="./">Главная</a>
         <a href="#/my-account">Мой профиль</a>
+        <a href="#/daily-checklist">Чек-лист</a>
         <a href="../">Дуэль</a>
         <a href="../squad-builder/">Отряды</a>
       </nav>
@@ -59,7 +60,10 @@
             <h3 id="home-phase">Текущий этап Дуэли</h3>
             <p id="home-phase-tip"></p>
             <p class="home-muted" id="home-reset"></p>
-            <a href="#/alliance-duel">Гайд по Дуэли</a>
+            <div class="home-actions">
+              <a href="#/alliance-duel">Гайд по Дуэли</a>
+              <a href="#/daily-checklist">Ежедневный чек-лист</a>
+            </div>
           </div>
           <div class="home-card">
             <h3>Ближайшие открытия</h3>
@@ -118,6 +122,43 @@
         <h2 id="home-week-title">Дуэль по дням недели</h2>
         <p class="home-muted">День выделен по выбранному серверному времени. Перед тратами проверьте «Тему дня» в игре.</p>
         <ol id="home-week" class="home-week"></ol>
+      </section>
+    </div>
+  </template>
+  <template id="daily-template">
+    <div class="daily-board">
+      <section class="home-card daily-today" aria-labelledby="daily-phase">
+        <h3 id="daily-phase">Дуэль сегодня</h3>
+        <p id="daily-tip"></p>
+        <p class="home-muted" id="daily-reset-time"></p>
+        <a href="#/my-account">Настроить время сервера</a>
+      </section>
+      <section class="daily-progress" aria-label="Прогресс чек-листа">
+        <div>
+          <label for="daily-progress">Сегодня <span id="daily-status" role="status"></span></label>
+          <progress id="daily-progress" value="0"></progress>
+          <button id="daily-clear" type="button" class="reset">Снять отметки за день</button>
+        </div>
+        <div>
+          <label for="weekly-progress">На этой неделе <span id="weekly-status" role="status"></span></label>
+          <progress id="weekly-progress" value="0"></progress>
+          <button id="weekly-clear" type="button" class="reset">Снять отметки за неделю</button>
+        </div>
+      </section>
+      <p class="home-muted">Дневные отметки сбрасываются в полночь по времени из профиля. Недельные обновляются в понедельник. Дела, которые ещё не открылись или сегодня недоступны, можно пропустить.</p>
+      <p id="daily-storage" role="status"></p>
+      <section class="home-card daily-quick" aria-labelledby="daily-quick-title">
+        <h3 id="daily-quick-title">Если есть только 10 минут</h3>
+        <p>Заберите доход простоя, поставьте работы в очереди, потратьте энергию до заполнения и отправьте секретные операции. Если скоро сбор NEW, сначала проверьте объявление.</p>
+      </section>
+      <div class="home-grid daily-groups" id="daily-groups"></div>
+      <section class="home-card" aria-labelledby="daily-save-title">
+        <h3 id="daily-save-title">Что лучше отложить</h3>
+        <ul class="steps">
+          <li>Храните уровневые запасы до более высокого уровня Святилища или до момента, когда они понадобятся на важное улучшение. Размер награды зависит от уровня при открытии.</li>
+          <li>Перед щитом прекратите атаки, разведку и подкрепления. Остаток блокировки смотрите в игре.</li>
+          <li>Используйте бесплатные бои Арены. Перед покупкой дополнительных попыток сравните цену с наградой.</li>
+        </ul>
       </section>
     </div>
   </template>
