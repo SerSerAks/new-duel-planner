@@ -13,6 +13,7 @@ import { mountTools } from './quick-calculators.mjs';
 import { mountExpanded } from './expanded-guides.mjs?v=guide-tables-1';
 import { mountGuideMaps, mountGuideVisuals } from './guide-visuals.mjs?v=guide-visuals-2';
 import { expandedContent } from './expanded-content.mjs';
+import { mountGuidePosters } from './guide-posters.mjs?v=posters-1';
 
 const get = id => document.getElementById(id);
 const results = get('results');
@@ -177,22 +178,6 @@ function articlePage(article) {
   const advisory = profileAdvisory(article.id);
   if (advisory) page.append(advisory);
   page.append(node('h3', '', 'Что делать'), renderSteps(article));
-  if (article.id === 'hero-building') {
-    const figure = node('figure', 'hero-poster');
-    const poster = node('img', '');
-    const posterUrl = './assets/new-hero-classes.png?v=madmoo-icons';
-    poster.src = posterUrl;
-    poster.alt = 'Классы героев NEW. Щит обозначает танка, вспышка — героя урона, колба — поддержку. Танку нужны нагрудник и сапоги, герою урона — меч и перчатки. Поддержка получает свободные вещи, пока не одет главный герой урона.';
-    poster.loading = 'lazy';
-    const caption = node('figcaption', '');
-    const download = anchor('Скачать плакат NEW', posterUrl);
-    download.download = 'new-hero-classes.png';
-    const credit = anchor('Значки ролей с плаката Madmoo', 'https://madmoo.gg/plague/posters');
-    caption.append(download, document.createTextNode(' · '), credit);
-    figure.append(poster, caption);
-    page.append(figure);
-  }
-
   const extra = additions.get(article.id);
   for (const [heading, text] of extra.sections) {
     page.append(node('h3', '', heading), node('p', 'article-copy', text));
@@ -249,6 +234,7 @@ function draw(focusArticle = false) {
   if (article) {
     const page = articlePage(article);
     mountGuideVisuals(page, article.id);
+    mountGuidePosters(page, article.id);
     results.replaceChildren(page);
     if (focusArticle) results.querySelector('h2').focus();
   } else {

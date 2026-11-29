@@ -66,9 +66,6 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
   .section-button { padding: 6px 8px; font-size: .9rem; background: var(--bg); }
   .top-inner { gap: 8px; padding-block: 8px; }
 }
-.hero-poster { margin: 22px 0 0; max-width: 560px; }
-.hero-poster img { display: block; width: 100%; height: auto; border-radius: 9px; border: 1px solid var(--border); }
-.hero-poster figcaption { margin-top: 8px; }
 .article-copy { line-height: 1.65; }
 .references { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 13px; color: var(--muted); }
 .references summary { cursor: pointer; margin-bottom: 9px; }
@@ -313,3 +310,44 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .guide-visual-jump { margin-top: 11px; }
 .visual-group > h3 { scroll-margin-top: 12px; }
 .map-field[data-dense=true] .map-node { width: 21%; }
+
+.guide-posters {
+  margin-block: 30px;
+  border-block: 1px solid var(--border);
+  padding-block: 20px;
+}
+.guide-posters > h3 { margin: 0 0 14px; }
+.poster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 218px), 1fr));
+  align-items: start;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.poster-grid-first { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
+.poster-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.poster-preview {
+  display: block;
+  background: #182520;
+  min-height: 0;
+  border-radius: 9px 9px 0 0;
+  overflow: hidden;
+}
+.poster-preview img { width: 100%; height: auto; display: block; }
+.poster-card-content { padding: 12px; }
+.poster-card-content h4 { margin: 0 0 8px; font-size: 17px; }
+.poster-card-links { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+.guide-posters-more { margin-top: 14px; }
+.guide-posters-more > summary { padding: 10px 0; cursor: pointer; color: var(--gold); }
+.poster-transcript { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.poster-transcript summary { cursor: pointer; width: fit-content; }
+.poster-transcript-lines { padding-inline-start: 20px; margin-bottom: 0; }
+.poster-transcript-lines li { margin-block: 5px; }
