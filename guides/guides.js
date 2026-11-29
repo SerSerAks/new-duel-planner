@@ -106,6 +106,13 @@ function articlePage(article) {
     stopPage = mountChecklist(page);
     const related = ['first-week', 'covert-falcon', 'arena', 'time-zones'].map(id => [byId.get(id).title, '#/' + id]);
     page.append(node('h3', '', 'Читайте также в NEW'), linkList(related));
+    const navigation = node('nav', 'home-actions');
+    navigation.setAttribute('aria-label', 'Соседние гайды');
+    navigation.append(
+      anchor('← ' + byId.get('new-server').title, '#/new-server'),
+      anchor(byId.get('time-zones').title + ' →', '#/time-zones'),
+    );
+    page.append(navigation);
     return page;
   }
   if (article.id === 'my-account') mountProfile(page);

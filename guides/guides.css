@@ -141,3 +141,22 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .daily-group .check input { margin: 4px 0 0; }
 .daily-group li p, .daily-group li a { margin: 3px 0 0 25px; font-size: .9rem; }
 .daily-group li p { color: var(--muted); }
+
+.daily-group-wide { grid-column: 1 / -1; }
+.daily-timeline { padding: 0; list-style: none; margin: 0; }
+.daily-timeline li, .daily-week { display: grid; grid-template-columns: minmax(6rem, max-content) 1fr; gap: 8px 12px; }
+.daily-timeline li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.daily-timeline strong, .daily-week dt { color: var(--gold); }
+.daily-week { margin: 0 0 16px; padding: 10px 0; border-block: 1px solid var(--border); }
+.daily-week dd { margin: 0; }
+.daily-board details + details { margin-top: 12px; }
+.daily-board summary { cursor: pointer; }
+@media (max-width: 430px) {
+  .daily-timeline li, .daily-week { grid-template-columns: minmax(4.7rem, max-content) 1fr; }
+}
+
+.daily-timers { margin: 18px 0; }
+.daily-timers figcaption { font-weight: 700; }
+.daily-timers ul { list-style: none; padding: 0; margin: 8px 0 0; }
+.daily-timers li { display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(2rem, 1fr) max-content; align-items: center; gap: 10px; padding-block: 4px; }
+.daily-timers meter { width: 100%; }

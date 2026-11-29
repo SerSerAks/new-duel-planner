@@ -133,6 +133,30 @@
         <p class="home-muted" id="daily-reset-time"></p>
         <a href="#/my-account">Настроить время сервера</a>
       </section>
+      <section class="home-card" aria-labelledby="daily-routine-title">
+        <h3 id="daily-routine-title">С чего начать</h3>
+        <p>Заберите то, что перестанет копиться, и проверьте дела с таймером. Обычные попытки бесплатны, взносы алмазами по желанию.</p>
+        <p class="home-muted">За день можно получить противоядие, опыт героев, билеты найма, монеты альянса и очки Дуэли.</p>
+      </section>
+      <section class="home-card" aria-labelledby="daily-clock-title">
+        <h3 id="daily-clock-title">Как устроен игровой день</h3>
+        <ol class="daily-timeline">
+          <li><strong>00:00 сервера</strong><span>Обновляются ежедневные задания. С понедельника по субботу меняется тема Дуэли.</span></li>
+          <li><strong>Каждые 6 ч</strong><span>Башня Сокола пополняет список заданий.</span></li>
+          <li><strong>Через 8 ч</strong><span>Копилка дохода простоя заполняется. У обычного незавершённого задания Сокола заканчивается срок.</span></li>
+          <li><strong>12 ч с нуля</strong><span>Энергия достигает обычного предела 120. Она восстанавливается по единице каждые 6 минут.</span></li>
+          <li><strong>Последний вход</strong><span>Запустите долгие работы и проверьте щит, если идёт война.</span></li>
+        </ol>
+        <figure class="daily-timers">
+          <figcaption>Сколько времени есть до обновления или лимита</figcaption>
+          <ul>
+            <li><span>Обновление Сокола</span><meter min="0" max="12" value="6" aria-label="Обновление Сокола через 6 часов"></meter><strong>6 ч</strong></li>
+            <li><span>Предел дохода простоя</span><meter min="0" max="12" value="8" aria-label="До предела дохода простоя 8 часов"></meter><strong>8 ч</strong></li>
+            <li><span>Полная энергия с нуля</span><meter min="0" max="12" value="12" aria-label="До полной энергии с нуля 12 часов"></meter><strong>12 ч</strong></li>
+          </ul>
+        </figure>
+        <p class="home-muted">Время сброса для своего часового пояса смотрите в <a href="#/time-zones">гайде о времени сервера</a>.</p>
+      </section>
       <section class="daily-progress" aria-label="Прогресс чек-листа">
         <div>
           <label for="daily-progress">Сегодня <span id="daily-status" role="status"></span></label>
@@ -147,20 +171,31 @@
       </section>
       <p class="home-muted">Дневные отметки сбрасываются в полночь по времени из профиля. Недельные обновляются в понедельник. Дела, которые ещё не открылись или сегодня недоступны, можно пропустить.</p>
       <p id="daily-storage" role="status"></p>
-      <section class="home-card daily-quick" aria-labelledby="daily-quick-title">
-        <h3 id="daily-quick-title">Если есть только 10 минут</h3>
-        <p>Заберите доход простоя, поставьте работы в очереди, потратьте энергию до заполнения и отправьте секретные операции. Если скоро сбор NEW, сначала проверьте объявление.</p>
-      </section>
       <div class="home-grid daily-groups" id="daily-groups"></div>
-      <section class="home-card" aria-labelledby="daily-save-title">
-        <h3 id="daily-save-title">Что лучше отложить</h3>
-        <ul class="steps">
-          <li>Храните уровневые запасы до более высокого уровня Святилища или до момента, когда они понадобятся на важное улучшение. Размер награды зависит от уровня при открытии.</li>
-          <li>Перед щитом прекратите атаки, разведку и подкрепления. Остаток блокировки смотрите в игре.</li>
-          <li>Используйте бесплатные бои Арены. Перед покупкой дополнительных попыток сравните цену с наградой.</li>
-        </ul>
+      <section class="home-card" aria-labelledby="daily-faq-title">
+        <h3 id="daily-faq-title">Короткие ответы</h3>
+        <details><summary>Когда начнётся новый игровой день?</summary><p>В 00:00 по времени сервера. При UTC−2 это 05:00 МСК. Время для вашего устройства показано в карточке Дуэли вверху страницы.</p></details>
+        <details><summary>Можно ли копить задания Сокола несколько дней?</summary><p>Лучше готовить их на ближайший зачётный день. Пока готовые задания ждут сдачи, они занимают места. Если башня переполнится, обновление пропадёт. Сверьте таймеры и дни сдачи в <a href="#/covert-falcon">гайде по Соколу</a>.</p></details>
+        <details open><summary>На что потратить 10 минут?</summary><p>Заберите доход простоя, запустите работу в свободных очередях, потратьте энергию до заполнения и отправьте секретные операции. Если скоро сбор NEW, первым делом проверьте объявление.</p></details>
       </section>
+      <details class="references">
+        <summary>Источники игровых правил</summary>
+        <ul class="links">
+          <li><a href="https://kma-alliance.github.io/#/daily-checklist">Daily Checklist KMA</a> — структура и ориентир по магазину</li>
+          <li><a href="https://wiki-last-asylum.com/ru/wiki/falcon-tasks">Задания Сокола</a> и <a href="https://wiki-last-asylum.com/ru/wiki/hunting">восстановление энергии</a></li>
+          <li><a href="https://wiki-last-asylum.com/en/wiki/arenas">Награды Арены</a>, <a href="https://wiki-last-asylum.com/en/wiki/shields">правила щита</a> и <a href="https://wiki-last-asylum.com/en/wiki/level-supplies">уровневые запасы</a></li>
+          <li><a href="https://lastasylum.gg/en/expedition">Окна Экспедиции</a>, <a href="https://wiki-last-asylum.com/en/wiki/quiz">правила Викторины</a> и <a href="https://wiki-last-asylum.com/en/wiki/alliance">помощь и взносы альянса</a></li>
+        </ul>
+      </details>
     </div>
+  </template>
+  <template id="daily-week-template">
+    <dl class="daily-week">
+      <dt>Пн–Сб</dt><dd>Дуэль альянсов. В воскресенье готовьте ресурсы к первой фазе.</dd>
+      <dt>Вт, Чт, Вс</dt><dd>Новые окна Экспедиции. Каждое открыто на 48 часов.</dd>
+      <dt>Вс</dt><dd>«Викторина мудрости», начиная со Святилища 6.</dd>
+      <dt>Магазин</dt><dd>Обновление проверяйте по таймеру игры.</dd>
+    </dl>
   </template>
   <template id="profile-template">
     <section class="profile-edit" aria-labelledby="profile-details-title">
