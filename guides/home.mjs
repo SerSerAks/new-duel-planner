@@ -1,14 +1,10 @@
+import { mountHomeGiftCodes } from './gift-codes.mjs';
 import { calendarDate, milestones } from './planners.mjs';
 
 import { offsets, readProfile, serverClock } from './profile-store.mjs';
 const dateFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 const localTime = new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit' });
 const number = new Intl.NumberFormat('ru-RU');
-const codes = [
-  'LATHX26', '2026LAPGP', 'LAW2CAFE', 'LAKIND26', 'R8T5N3W6', 'B6Y9F2L7', 'V9D3J7A5',
-  'ALEXXXELA', 'BLANKLA', 'KORPEZLA', 'CHUPPERLA', 'LA350K6CN', 'LAHAL26', 'LA30W7F2M', 'LA25W8CM',
-];
-
 export const week = [
   ['Понедельник', 'День 1 · Ворон', 'Заберите Сокола. Используйте энергию и материалы Ворона, верните отряды со сбора.'],
   ['Вторник', 'День 2 · Стройка', 'Заберите здания с молотком, проведите UR-операции и отправьте UR-караваны.'],
@@ -56,25 +52,7 @@ export function mountHome(root, articleCount, sectionCount) {
   get('home-week').append(...rows);
   get('home-stats').textContent = articleCount + ' гайда · ' + sectionCount + ' разделов · Главная обновлена 28 ноября 2026 года';
 
-  for (const value of codes) {
-    const row = document.createElement('li');
-    const code = document.createElement('code');
-    const button = document.createElement('button');
-    button.type = 'button';
-    code.textContent = value;
-    button.textContent = 'Копировать';
-    button.setAttribute('aria-label', 'Копировать ' + value);
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(value);
-        get('home-copy-status').textContent = 'Скопировано: ' + value;
-      } catch {
-        get('home-copy-status').textContent = 'Выделите и скопируйте код: ' + value;
-      }
-    });
-    row.append(code, button);
-    get('home-codes').append(row);
-  }
+  mountHomeGiftCodes(root);
 
   function update() {
     const now = new Date();

@@ -1,3 +1,4 @@
+import { mountGiftCodes } from './gift-codes.mjs';
 import { articles, extraSearch, links, sections } from './articles.mjs';
 import { additions } from './details.mjs';
 import { plannerFor } from './planners.mjs';
@@ -103,6 +104,16 @@ function articlePage(article) {
     page.append(get('welcome-article').content.cloneNode(true));
     const related = additions.get(article.id).related.map(id => [byId.get(id).title, '#/' + id]);
     page.append(node('h3', '', 'Что почитать дальше'), linkList(related));
+    return page;
+  }
+  if (article.id === 'gift-codes') {
+    mountGiftCodes(page);
+    const related = ['spending-vip', 'first-week', 'daily-checklist'].map(id => [byId.get(id).title, '#/' + id]);
+    page.append(node('h3', '', 'Читайте также в NEW'), linkList(related));
+    const navigation = node('nav', 'home-actions');
+    navigation.setAttribute('aria-label', 'Соседние гайды');
+    navigation.append(anchor('← Устройство альянса', '#/alliance-system'), anchor('Траты и VIP →', '#/spending-vip'));
+    page.append(navigation);
     return page;
   }
   if (article.id === 'events-calendar') {

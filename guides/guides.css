@@ -224,3 +224,13 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .events-431 dt small { display: block; color: var(--muted); font-weight: 400; }
 .events-431 dd ul { margin: 0; padding-left: 1.1em; }
 .events-431 dd li + li { margin-top: 3px; }
+
+.gift-guide h4 { margin: 0 0 8px; }
+.gift-guide #gift-copy-status:empty { display: none; }
+.gift-guide details { margin-top: 12px; }
+.gift-scroll { margin-bottom: 10px; }
+.gift-table th:first-child { min-width: 9rem; }
+.gift-table th, .gift-table td { white-space: normal; }
+.gift-table button { display: block; margin-top: 5px; padding: 4px 7px; color: var(--gold); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; }
+.gift-status-both { color: var(--gold); font-weight: 700; }
+.gift-archive { display: flex; flex-wrap: wrap; gap: 6px 12px; padding-left: 0; list-style: none; font-family: monospace; }

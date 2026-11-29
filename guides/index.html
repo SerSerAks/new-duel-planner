@@ -108,7 +108,7 @@
 
       <section class="home-section" aria-labelledby="home-codes-title">
         <h2 id="home-codes-title">Промокоды</h2>
-        <p class="home-muted">Сверено по двум открытым спискам 28 ноября 2026 года. Доступность для вашего аккаунта покажет игра.</p>
+        <p class="home-muted">Сверено по двум открытым спискам <time id="home-codes-date"></time>. Доступность для вашего аккаунта покажет игра.</p>
         <ul class="home-codes" id="home-codes"></ul>
         <p id="home-copy-status" class="home-muted" role="status"></p>
         <a href="#/gift-codes">Как активировать код</a>
@@ -123,6 +123,104 @@
         <p class="home-muted">День выделен по выбранному серверному времени. Перед тратами проверьте «Тему дня» в игре.</p>
         <ol id="home-week" class="home-week"></ol>
       </section>
+    </div>
+  </template>
+  <template id="gift-codes-template">
+    <div class="daily-board gift-guide">
+      <section class="home-card duel-overview" aria-labelledby="gift-overview">
+        <h3 id="gift-overview">Подарочные коды Last Asylum</h3>
+        <p>Коды дают алмазы, ускорения, билеты и ресурсы. Скопируйте код без пробелов, выберите своего персонажа и проверьте игровую почту после активации.</p>
+        <div class="home-actions">
+          <a class="home-primary" href="https://gevents.globallap.com/gamecode/index.html?gameId=440">Открыть официальный портал</a>
+          <a href="https://discord.com/channels/1417476085179748507/1451055610626969640">Канал с новыми кодами в Discord</a>
+        </div>
+      </section>
+      <section class="home-card" aria-labelledby="gift-list">
+        <h3 id="gift-list">Какие коды попробовать</h3>
+        <p class="home-muted">Источники сверены <time id="gift-date"></time>. «В двух списках» означает, что оба справочника показывают код как действующий. Фактический ответ зависит от сервера, региона, срока и предыдущих активаций.</p>
+        <p id="gift-copy-status" role="status"></p>
+        <div class="roadmap-scroll gift-scroll" tabindex="0" aria-label="Таблица промокодов из двух списков">
+          <table class="roadmap-table gift-table">
+            <thead><tr><th scope="col">Код</th><th scope="col">Статус</th><th scope="col">Награда</th><th scope="col">Когда замечен</th><th scope="col">Источник статуса</th></tr></thead>
+            <tbody id="gift-priority"></tbody>
+          </table>
+        </div>
+        <details>
+          <summary>Коды с ограничениями и спорным статусом</summary>
+          <p>У части кодов может быть региональное ограничение. Для спорных кодов справочники дают разные статусы. Если есть только один источник, на сайте это отмечено отдельно.</p>
+          <div class="roadmap-scroll gift-scroll" tabindex="0" aria-label="Таблица кодов с ограничениями и спорным статусом">
+            <table class="roadmap-table gift-table">
+              <thead><tr><th scope="col">Код</th><th scope="col">Статус</th><th scope="col">Награда</th><th scope="col">Когда замечен</th><th scope="col">Источник статуса</th></tr></thead>
+              <tbody id="gift-other"></tbody>
+            </table>
+          </div>
+        </details>
+        <details>
+          <summary>Архив кодов с отметкой об истечении срока</summary>
+          <p>Один или оба справочника отнесли эти коды к истёкшим. Точная дата окончания есть не у каждого кода.</p>
+          <ul class="gift-archive" id="gift-archive"></ul>
+        </details>
+      </section>
+      <section class="home-card" aria-labelledby="gift-how">
+        <h3 id="gift-how">Как активировать</h3>
+        <p>Если вы только создали персонажа, сначала завершите начальное обучение.</p>
+        <div class="duel-rewards">
+          <div>
+            <h4>Android · в игре</h4>
+            <ol class="steps">
+              <li>Нажмите на аватар в левом верхнем углу.</li>
+              <li>Откройте «Настройки» → «Подарочный код».</li>
+              <li>Вставьте код с исходным регистром и нажмите «ОК».</li>
+              <li>Откройте почту и заберите награду.</li>
+            </ol>
+          </div>
+          <div>
+            <h4>iPhone, iPad или Android · на портале</h4>
+            <ol class="steps">
+              <li>Откройте портал по кнопке вверху страницы.</li>
+              <li>Войдите через связанный Facebook, Google или одноразовый код на самом портале.</li>
+              <li>Выберите королевство №431, если играете в NEW, и нужного персонажа.</li>
+              <li>Вставьте код, подтвердите и заберите награду в игре.</li>
+            </ol>
+          </div>
+        </div>
+        <p>Если пункта «Подарочный код» нет в настройках, используйте портал.</p>
+      </section>
+      <section class="home-card" aria-labelledby="gift-life">
+        <h3 id="gift-life">Почему коды перестают работать</h3>
+        <dl class="daily-week">
+          <dt>Праздники</dt><dd>Появляются к событию и часто действуют короткое время. Например, LATHX26 связан с Днём благодарения.</dd>
+          <dt>Серии</dt><dd>LA20WBZ9, LA25W8CM и LA30W7F2M выходили как отдельные коды. У каждого свой срок.</dd>
+          <dt>Партнёрские</dt><dd>Коды к запуску на платформе или кампании у партнёра могут иметь свой срок и лимит активаций.</dd>
+          <dt>Региональные</dt><dd>Например, twlap888 и twlap666 могут действовать только для части серверов. Сохраняйте нижний регистр.</dd>
+        </dl>
+        <p>Новые коды выходят по анонсам игры. Проверьте дату публикации и срок, если он указан. Обычно код можно использовать один раз. Ограничение по аккаунту или персонажу зависит от кампании.</p>
+      </section>
+      <section class="home-card" aria-labelledby="gift-errors">
+        <h3 id="gift-errors">Если код не сработал</h3>
+        <dl class="daily-week">
+          <dt>«Неверный код»</dt><dd>Скопируйте его заново. Проверьте пробелы, регистр и похожие символы O/0 и I/l.</dd>
+          <dt>«Уже использован»</dt><dd>Проверьте почту и историю активаций этого персонажа. Повторная активация обычно недоступна.</dd>
+          <dt>У других работает</dt><dd>Сверьте регион, сервер и персонажа. У кода мог закончиться лимит активаций.</dd>
+          <dt>Срок вышел</dt><dd>Проверьте сообщение издателя и попробуйте следующий код. Если есть подтверждение, сообщите R4/R5.</dd>
+          <dt>Код приняли</dt><dd>Откройте игровую почту. Если письма нет, проверьте и инвентарь.</dd>
+          <dt>Портал не видит героя</dt><dd>Сверьте способ входа со связанной учётной записью и выберите нужное королевство.</dd>
+        </dl>
+      </section>
+      <section class="home-card" aria-labelledby="gift-faq">
+        <h3 id="gift-faq">Короткие ответы</h3>
+        <details><summary>Где появляются новые коды?</summary><p>Следите за каналом Discord, указанным вверху страницы, и объявлениями издателя. В NEW передайте офицерам код, ссылку на объявление и срок действия, если он указан.</p></details>
+        <details><summary>Как понять, действует ли код на №431?</summary><p>Откройте свежий анонс и проверьте ограничения. Окончательный ответ даёт игра при активации для вашего персонажа.</p></details>
+        <details><summary>Что вводить на портале?</summary><p>Выберите сервер и персонажа в форме издателя. Пароль и одноразовые коды оставляйте в официальной форме входа.</p></details>
+      </section>
+      <details class="references">
+        <summary>Источники</summary>
+        <ul class="links">
+          <li><a href="https://www.last-asylum.com/ru/gift-codes.html">Инструкция издателя</a> и <a href="https://gevents.globallap.com/gamecode/index.html?gameId=440">официальный портал</a>.</li>
+          <li><a href="https://lastasylum.gg/en/codes">LastAsylum.gg</a> и <a href="https://lastasylumbuilder.com/codes/">Last Asylum Builder</a> — список, награды и статусы.</li>
+          <li><a href="https://kma-alliance.github.io/#/gift-codes">Gift Codes · KMA</a> — структура гайда.</li>
+        </ul>
+      </details>
     </div>
   </template>
   <template id="events-calendar-template">
