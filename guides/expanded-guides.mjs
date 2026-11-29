@@ -1,5 +1,5 @@
 import { expandedContent } from './expanded-content.mjs';
-import { expandedTables } from './expanded-tables.mjs';
+import { expandedTables } from './expanded-tables.mjs?v=guide-tables-1';
 import { create, catalogueTable } from './guide-layout.mjs';
 import { fragmentsPerStar, sanctuaryStep, sanctuaryUnlocks } from './planner-costs.mjs';
 import { quizBank } from './quiz-bank.mjs';

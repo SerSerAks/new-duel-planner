@@ -10,7 +10,7 @@ import { mountEventsCalendar } from './events-calendar.mjs';
 import { mountNewServer } from './new-server.mjs?v=guides-expanded-1';
 import { mountProfile, profileAdvisory } from './profile.mjs';
 import { mountTools } from './quick-calculators.mjs';
-import { mountExpanded } from './expanded-guides.mjs?v=guide-visuals-1';
+import { mountExpanded } from './expanded-guides.mjs?v=guide-tables-1';
 import { mountGuideMaps, mountGuideVisuals } from './guide-visuals.mjs?v=guide-visuals-2';
 import { expandedContent } from './expanded-content.mjs';
 
