@@ -87,7 +87,13 @@ function chartFigure([title, unit, rows]) {
 function flowFigure([title, steps]) {
   const figure = create('figure', 'guide-visual visual-flow');
   const list = create('ol');
-  for (const step of steps) list.append(create('li', '', step));
+  for (const [index, step] of steps.entries()) {
+    const item = create('li');
+    const number = create('span', 'visual-step-number', String(index + 1));
+    number.setAttribute('aria-hidden', 'true');
+    item.append(number, document.createTextNode(step));
+    list.append(item);
+  }
   figure.append(create('figcaption', '', title), list);
   return figure;
 }
