@@ -176,3 +176,28 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .roadmap-heroes li { display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(2rem, 1fr) max-content; gap: 10px; align-items: center; padding-block: 5px; }
 .roadmap-heroes meter { width: 100%; }
 .roadmap-controls input[type=checkbox] { width: auto; accent-color: var(--gold); }
+
+.duel-overview { border-inline-start: 3px solid var(--gold); }
+.duel-metrics, .duel-rewards, .duel-week-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 10px; }
+.duel-metrics { margin: 12px 0; }
+.duel-metrics > div, .duel-rewards > div, .duel-day-card { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 11px; }
+.duel-metrics dt, .duel-day-card > p { color: var(--muted); font-size: .9rem; }
+.duel-metrics dd { margin: 4px 0 0; font-weight: 700; }
+.duel-guide .daily-timers li { grid-template-columns: 3ch minmax(3rem, 1fr) 2ch; }
+.duel-guide .daily-timers { max-width: 30rem; }
+.duel-guide h4 { margin: 12px 0 6px; }
+.duel-rewards h4 { margin-top: 0; }
+.duel-week-grid { margin: 12px 0; padding: 0; list-style: none; }
+.duel-day-card[aria-current=date] { border-color: var(--gold); }
+.duel-day-card > button { border: 0; padding: 0; background: none; color: var(--gold); font: inherit; font-weight: 700; text-decoration: underline; }
+.duel-day-card ul { margin: 9px 0; padding-left: 1.1rem; line-height: 1.35; }
+.duel-day-card li + li { margin-top: 5px; }
+.duel-day-card > strong { color: var(--gold); font-size: .88rem; }
+.duel-table { min-width: 0; }
+.duel-table caption { text-align: left; padding: 8px; font-weight: 700; }
+.duel-table td:first-child { white-space: normal; }
+.duel-scores details { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px; margin-top: 8px; }
+.duel-scores summary { font-weight: 700; color: var(--gold); }
+.duel-thresholds { margin-top: 12px; }
+.duel-thresholds ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); gap: 7px; padding-left: 22px; }
+.duel-thresholds li { padding: 4px 0; }

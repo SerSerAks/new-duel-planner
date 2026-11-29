@@ -3,6 +3,7 @@ import { additions } from './details.mjs';
 import { plannerFor } from './planners.mjs';
 import { mountHome } from './home.mjs';
 import { mountChecklist } from './checklist.mjs';
+import { mountAllianceDuel } from './alliance-duel.mjs';
 import { mountNewServer } from './new-server.mjs';
 import { mountProfile, profileAdvisory } from './profile.mjs';
 
@@ -104,9 +105,13 @@ function articlePage(article) {
     return page;
   }
   if (article.id === 'alliance-duel') {
-    page.append(get('alliance-duel-template').content.cloneNode(true));
+    stopPage = mountAllianceDuel(page);
     const related = additions.get(article.id).related.map(id => [byId.get(id).title, '#/' + id]);
     page.append(node('h3', '', 'Читайте также в NEW'), linkList(related));
+    const navigation = node('nav', 'home-actions');
+    navigation.setAttribute('aria-label', 'Соседние гайды');
+    navigation.append(anchor('← Обзор событий', '#/events-calendar'), anchor('AvA →', '#/ava'));
+    page.append(navigation);
     return page;
   }
   if (article.id === 'new-server') {
