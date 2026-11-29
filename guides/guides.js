@@ -13,7 +13,7 @@ import { mountTools } from './quick-calculators.mjs';
 import { mountExpanded } from './expanded-guides.mjs?v=kingdom-431-nov29';
 import { mountGuideMaps, mountGuideVisuals } from './guide-visuals.mjs?v=guide-visuals-2';
 import { expandedContent } from './expanded-content.mjs';
-import { mountGuidePosters } from './guide-posters.mjs?v=posters-1';
+import { mountGuidePosters, mountQuickEventPosters } from './guide-posters.mjs?v=quick-events-1';
 
 const get = id => document.getElementById(id);
 const results = get('results');
@@ -106,6 +106,7 @@ function articlePage(article) {
   const title = node('h2', 'article-title', article.title);
   title.tabIndex = -1;
   page.append(crumb, title, node('p', 'summary', article.description));
+  mountQuickEventPosters(page, article.id);
   mountGuideMaps(page, article.id);
   if (article.id === 'tools') {
     mountTools(page);

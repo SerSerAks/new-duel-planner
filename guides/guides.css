@@ -316,6 +316,19 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
   padding-block: 20px;
 }
 .guide-posters > h3 { margin: 0 0 14px; }
+.quick-event-posters { margin-block: 20px; padding-block: 14px; }
+.quick-event-choice { display: grid; gap: 6px; width: min(100%, 460px); margin-bottom: 12px; }
+.quick-event-choice select {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #68776f;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+.quick-event-choice select:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .poster-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 218px), 1fr));

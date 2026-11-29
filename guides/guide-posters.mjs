@@ -1,5 +1,6 @@
 import { create } from './guide-layout.mjs';
 import { diagrams, posters } from './poster-data.mjs?v=posters-1';
+import { quickEventPosters } from './quick-event-data.mjs?v=quick-events-1';
 
 function link(text, href) {
   const anchor = create('a', '', text);
@@ -34,9 +35,12 @@ function posterCard(poster) {
   const download = link('Скачать PNG', url);
   download.download = 'new-' + poster.id + '.png';
   download.setAttribute('aria-label', 'Скачать памятку «' + poster.title + '» в PNG');
-  const source = link('Источник', 'https://madmoo.gg' + poster.source);
-  source.setAttribute('aria-label', 'Источник памятки «' + poster.title + '»');
-  actions.append(download, source);
+  actions.append(download);
+  if (poster.source) {
+    const source = link('Источник', 'https://madmoo.gg' + poster.source);
+    source.setAttribute('aria-label', 'Источник памятки «' + poster.title + '»');
+    actions.append(source);
+  }
 
   const text = create('details', 'poster-transcript');
   text.append(create('summary', '', 'Текст памятки'));
@@ -46,6 +50,33 @@ function posterCard(poster) {
   content.append(heading, actions, text);
   card.append(picture, content);
   return card;
+}
+
+export function mountQuickEventPosters(page, route) {
+  const matches = quickEventPosters.filter(poster => poster.route === route);
+  if (!matches.length) return;
+
+  const section = create('section', 'guide-posters quick-event-posters');
+  const heading = create('h3', '', route === 'alliance-duel' ? 'Дуэль по дням' : 'Короткая шпаргалка');
+  heading.id = 'quick-event-heading';
+  section.setAttribute('aria-labelledby', heading.id);
+  const list = create('ul', 'poster-grid poster-grid-first');
+  section.append(heading);
+
+  if (matches.length > 1) {
+    const label = create('label', 'quick-event-choice', route === 'alliance-duel' ? 'Выберите день' : 'Выберите шпаргалку');
+    const select = create('select', '');
+    for (const poster of matches) select.add(new Option(poster.title, poster.id));
+    if (route === 'alliance-duel') select.options[0].textContent = 'Вся неделя';
+    select.addEventListener('change', () => {
+      list.replaceChildren(posterCard(matches[select.selectedIndex]));
+    });
+    label.append(select);
+    section.append(label);
+  }
+  list.append(posterCard(matches[0]));
+  section.append(list);
+  page.append(section);
 }
 
 export function mountGuidePosters(page, route) {

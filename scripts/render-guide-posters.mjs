@@ -1,8 +1,12 @@
 // Run with Playwright installed and Chromium available:
 // PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs CHROME_PATH=/path/to/chrome node scripts/render-guide-posters.mjs
+// Add --quick to render the event cheat sheets.
 import { mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { diagrams, posters } from '../guides/poster-data.mjs';
+import { quickEventPosters } from '../guides/quick-event-data.mjs';
+
+const selected = process.argv.includes('--quick') ? quickEventPosters : posters;
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const out = new URL('../guides/assets/posters/', import.meta.url);
@@ -137,23 +141,29 @@ const style = `
   .map-design{height:190px;display:grid;place-items:center;background:repeating-linear-gradient(35deg,#233d32 0 45px,#345245 46px,#233d32 47px 89px);border-radius:6px}
   .marker{display:grid;justify-items:center;gap:5px}.marker-label{display:grid;background:#f2e8cf;color:#211e18;padding:7px 15px;border-radius:5px;text-align:center;font-size:17px}.marker-label b{color:#573326}.marker .badge{background:#682f29;color:#ffb79f}.map-city{padding:5px 18px;background:#274638;border-radius:50%;color:#e7c59d}.map-city svg{width:35px;height:35px}
   footer{border-top:1px solid #496358;margin-top:24px;padding-top:13px;color:#b5c8be;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+  main.quick{padding:34px 35px 26px;min-height:0}
+  .quick header{margin-bottom:17px;padding-bottom:16px}
+  .quick h1{font-size:53px;margin:16px 0 7px}
+  .quick .box{padding:12px 16px}
+  .quick b,.quick .box p{font-size:27px}
+  .quick aside{font-size:23px}
+  .quick footer{margin-top:18px}
 `;
 
 try {
   const page = await browser.newPage({ viewport: { width: 740, height: 1650 }, deviceScaleFactor: 1 });
-  for (const poster of posters) {
+  for (const poster of selected) {
     await page.setContent(`<!doctype html><html lang="ru"><meta charset="utf-8"><style>${style}</style>
-      <main><header><span class="brand">NEW</span><div class="watermark">${icon(poster.icon)}</div>
+      <main${poster.quick ? ' class="quick"' : ''}><header><span class="brand">NEW</span><div class="watermark">${icon(poster.icon)}</div>
       <h1>${esc(poster.title)}</h1><p>${esc(poster.subtitle)}</p></header>
-      <div class="blocks">${blocks(poster.lines)}</div><footer><span>Справочник альянса NEW</span><span>По материалам Madmoo</span></footer>
+      <div class="blocks">${blocks(poster.lines)}</div><footer><span>Справочник альянса NEW</span>${poster.quick ? '' : '<span>По материалам Madmoo</span>'}</footer>
       </main></html>`);
     const card = page.locator('main');
     const dimensions = await card.evaluate(node => ({ width: node.scrollWidth, height: node.offsetHeight }));
     if (dimensions.width > 740 || dimensions.height > 1650) throw Error(poster.id + ' overflows ' + JSON.stringify(dimensions));
     await card.screenshot({ path: fileURLToPath(new URL(poster.id + '.png', out)), animations: 'disabled' });
   }
-  const sizes = posters.map(({ id }) => id);
-  console.log('Rendered ' + sizes.length + ' Russian posters');
+  console.log('Rendered ' + selected.length + ' Russian posters');
 } finally {
   await browser.close();
 }
