@@ -1,12 +1,12 @@
 import { mountGiftCodes } from './gift-codes.mjs';
-import { articles, extraSearch, links, sections } from './articles.mjs?v=guides-expanded-1';
+import { articles, extraSearch, links, sections } from './articles.mjs?v=cheese-trap-schedule';
 import { additions } from './details.mjs';
 import { mountLiveClocks } from './full-planners.mjs';
 import { plannerFor } from './planners.mjs?v=guides-expanded-1';
 import { mountHome } from './home.mjs';
 import { mountChecklist } from './checklist.mjs';
 import { mountAllianceDuel } from './alliance-duel.mjs';
-import { mountEventsCalendar } from './events-calendar.mjs';
+import { mountEventsCalendar } from './events-calendar.mjs?v=cheese-trap-schedule';
 import { mountNewServer } from './new-server.mjs?v=guides-expanded-1';
 import { mountProfile, profileAdvisory } from './profile.mjs';
 import { mountTools } from './quick-calculators.mjs';
