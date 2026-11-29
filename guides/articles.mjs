@@ -120,7 +120,7 @@ export const links = {
   ],
   'squad-builder': [['Открыть конструктор NEW', '../squad-builder/']],
   'hero-planner': [['Навыки героев на русском', 'https://lastasylum.gg/ru/guides/hero-skills']],
-  'sanctuary-planner': [['Открыть планер стройки на русском', 'https://lastasylum.gg/ru/buildings/planner']],
+  'sanctuary-planner': [['Таблицы зданий LastAsylum.gg', 'https://lastasylum.gg/ru/buildings/planner']],
   'duel-planner': [['Открыть калькулятор NEW', '../']],
   'hero-tier-list': [['Разбор героев от Helplast', 'https://teletype.in/@helplast/WH6K1K1Ae8m'], ['Герои в первые семь дней', 'https://lastasylum.gg/ru/guides/heroes-day-1-7'], ['Герои с 8-го по 31-й день', 'https://lastasylum.gg/ru/guides/heroes-day-8-31'], ['Герои с 32-го по 99-й день', 'https://lastasylum.gg/ru/guides/heroes-day-32-99']],
   'hero-building': [['Плакат Madmoo о классах героев', 'https://madmoo.gg/plague/posters'], ['Снаряжение и порядок крафта', 'https://lastasylum.gg/ru/guides/equipment'], ['Как работают характеристики героев', 'https://madmoo.gg/plague/articles/hero-stats']],

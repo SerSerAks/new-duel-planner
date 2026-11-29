@@ -1,14 +1,17 @@
 import { mountGiftCodes } from './gift-codes.mjs';
-import { articles, extraSearch, links, sections } from './articles.mjs?v=tools-20261129';
+import { articles, extraSearch, links, sections } from './articles.mjs?v=guides-expanded-1';
 import { additions } from './details.mjs';
-import { plannerFor } from './planners.mjs';
+import { mountLiveClocks } from './full-planners.mjs';
+import { plannerFor } from './planners.mjs?v=guides-expanded-1';
 import { mountHome } from './home.mjs';
 import { mountChecklist } from './checklist.mjs';
 import { mountAllianceDuel } from './alliance-duel.mjs';
 import { mountEventsCalendar } from './events-calendar.mjs';
-import { mountNewServer } from './new-server.mjs';
+import { mountNewServer } from './new-server.mjs?v=guides-expanded-1';
 import { mountProfile, profileAdvisory } from './profile.mjs';
 import { mountTools } from './quick-calculators.mjs';
+import { mountExpanded } from './expanded-guides.mjs?v=guides-expanded-1';
+import { expandedContent } from './expanded-content.mjs';
 
 const get = id => document.getElementById(id);
 const results = get('results');
@@ -52,7 +55,7 @@ function visibleArticles() {
   const terms = normal(search.value).trim().split(/\s+/).filter(Boolean);
   return articles.filter(article => {
     if (selectedSection && selectedSection !== article.section) return false;
-    const details = additions.get(article.id).sections.flat();
+    const details = additions.get(article.id).sections.flat().concat(expandedContent.get(article.id)?.flat() ?? []);
     const text = normal([article.title, article.description, ...article.steps, ...details, article.id, extraSearch[article.id] || ''].join(' '));
     return terms.every(term => text.includes(term));
   });
@@ -194,6 +197,8 @@ function articlePage(article) {
   }
   const planner = plannerFor(article.id);
   if (planner) page.append(planner);
+  if (article.id === 'time-zones') stopPage = mountLiveClocks(planner);
+  mountExpanded(page, article);
 
   const resources = links[article.id] || [];
   const onSite = resources.filter(([, href]) => !href.startsWith('https://'));

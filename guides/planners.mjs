@@ -1,4 +1,5 @@
-import { readProfile } from './profile-store.mjs';
+import { mountHeroInvestment, mountSanctuaryPlanner, mountServerCalendar, mountTimeConverter } from './full-planners.mjs';
+export { calendarDate } from './profile-store.mjs?v=guides-expanded-1';
 
 function field(label, options) {
   const wrapper = document.createElement('label');
@@ -20,12 +21,6 @@ export function remainingStock(required, stock, weekly) {
   return { missing, weeks: missing && !weekly ? null : Math.ceil(missing / (weekly || 1)) };
 }
 
-export function calendarDate(isoDate, day) {
-  const base = new Date(isoDate + 'T00:00:00Z');
-  if (!Number.isFinite(base.getTime())) return null;
-  base.setUTCDate(base.getUTCDate() + day - 1);
-  return base;
-}
 
 function heroPlanner() {
   const form = document.createElement('form');
@@ -65,42 +60,15 @@ export const milestones = [
   [50, 50, 'Лига альянсов', 'Ориентир доступности для прошедших отбор.'],
 ];
 
-function serverPlanner() {
-  const panel = document.createElement('section');
-  panel.className = 'inline-planner';
-  const profile = readProfile();
-  const date = field('Дата открытия королевства', { type: 'date', value: profile.opened, min: '2024-01-01', max: '2099-12-31' });
-  const list = document.createElement('ul');
-  list.className = 'steps';
-  list.setAttribute('aria-live', 'polite');
-  const format = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-  function update() {
-    if (!date.input.validity.valid || !calendarDate(date.input.value, 1)) {
-      const hint = document.createElement('li');
-      hint.textContent = 'Введите дату открытия.';
-      list.replaceChildren(hint);
-      return;
-    }
-    list.replaceChildren(...milestones.map(([start, finish, label, message]) => {
-      const item = document.createElement('li');
-      const title = document.createElement('strong');
-      const first = format.format(calendarDate(date.input.value, start));
-      const last = format.format(calendarDate(date.input.value, finish));
-      title.textContent = label + ' · ' + (first === last ? first : first + ' – ' + last);
-      item.append(title, document.createTextNode(' ' + message));
-      return item;
-    }));
-  }
-  const origin = document.createElement('p');
-  origin.textContent = 'Королевство из профиля — №' + (profile.realm || '—') + '. Дату можно изменить для разового расчёта.';
-  panel.append(heading('Календарь по дате открытия'), origin, date.wrapper, list);
-  date.input.addEventListener('input', update);
-  update();
-  return panel;
-}
-
 export function plannerFor(id) {
-  if (id === 'hero-planner') return heroPlanner();
-  if (id === 'server-timeline') return serverPlanner();
-  return null;
+  return {
+    'hero-planner': () => {
+      const section = document.createElement('section');
+      section.append(mountHeroInvestment(), heroPlanner());
+      return section;
+    },
+    'sanctuary-planner': mountSanctuaryPlanner,
+    'server-timeline': mountServerCalendar,
+    'time-zones': mountTimeConverter,
+  }[id]?.() ?? null;
 }

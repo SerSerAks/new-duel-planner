@@ -247,3 +247,22 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .gift-table button { display: block; margin-top: 5px; padding: 4px 7px; color: var(--gold); background: var(--bg); border: 1px solid var(--border); border-radius: 4px; }
 .gift-status-both { color: var(--gold); font-weight: 700; }
 .gift-archive { display: flex; flex-wrap: wrap; gap: 6px 12px; padding-left: 0; list-style: none; font-family: monospace; }
+
+.expanded-guide { display: grid; gap: 15px; margin-block: 20px; min-width: 0; }
+.expanded-guide h3 { margin: 0 0 7px; }
+.expanded-guide h4 { margin: 0 0 7px; color: var(--gold); font-size: 1rem; }
+.expanded-guide > section { padding: 15px; }
+.guide-table caption { text-align: left; color: var(--text); font-weight: 700; margin-bottom: 6px; }
+.guide-table table { min-width: 25rem; }
+.guide-table td:first-child { white-space: normal; }
+.planner-result { min-width: 0; }
+.expanded-guide .roadmap-controls input[type="search"] { width: min(100%, 24rem); }
+.expanded-guide .guide-table + .guide-table { margin-top: 20px; }
+.guide-diagram { border: 1px solid var(--border); border-radius: 8px; margin: 0; padding: 14px; }
+.guide-diagram figcaption { color: var(--gold); font-weight: 700; }
+.guide-diagram ol { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 8px; margin-bottom: 0; padding: 0; }
+.guide-diagram li { border: 1px solid var(--border); border-inline-start: 3px solid var(--gold); padding: 9px; border-radius: 5px; }
+.guide-diagram span, .guide-diagram p { color: var(--muted); font-size: .89rem; line-height: 1.45; }
+.guide-diagram strong { display: block; margin: 4px 0; }
+.expanded-guide .roadmap-controls input[type="range"] { width: min(100%, 14rem); accent-color: var(--gold); }
+.expanded-guide output { color: var(--gold); }

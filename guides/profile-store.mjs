@@ -33,3 +33,10 @@ export function serverAge(opened, midnight) {
 export function openingFromAge(age, midnight) {
   return new Date(midnight - (age - 1) * dayMs).toISOString().slice(0, 10);
 }
+
+export function calendarDate(isoDate, day) {
+  const base = new Date(isoDate + 'T00:00:00Z');
+  if (!Number.isFinite(base.getTime())) return null;
+  base.setUTCDate(base.getUTCDate() + day - 1);
+  return base;
+}

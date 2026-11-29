@@ -1,5 +1,4 @@
-import { calendarDate } from './planners.mjs';
-import { openingFromAge, readProfile, saveProfile, serverAge, serverClock } from './profile-store.mjs';
+import { calendarDate, openingFromAge, readProfile, saveProfile, serverAge, serverClock } from './profile-store.mjs?v=guides-expanded-1';
 
 const dateFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
@@ -114,7 +113,7 @@ export function timelineFor(opened, realm) {
   }).sort((a, b) => a.first - b.first);
 }
 
-function dateLabel(opened, item) {
+export function dateLabel(opened, item) {
   const date = day => dateFormat.format(calendarDate(opened, day));
   if (item.weeklyWindow) {
     const dates = [];
