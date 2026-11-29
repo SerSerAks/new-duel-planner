@@ -10,7 +10,8 @@ import { mountEventsCalendar } from './events-calendar.mjs';
 import { mountNewServer } from './new-server.mjs?v=guides-expanded-1';
 import { mountProfile, profileAdvisory } from './profile.mjs';
 import { mountTools } from './quick-calculators.mjs';
-import { mountExpanded } from './expanded-guides.mjs?v=guides-expanded-1';
+import { mountExpanded } from './expanded-guides.mjs?v=guide-visuals-1';
+import { mountGuideMaps, mountGuideVisuals } from './guide-visuals.mjs';
 import { expandedContent } from './expanded-content.mjs';
 
 const get = id => document.getElementById(id);
@@ -104,6 +105,7 @@ function articlePage(article) {
   const title = node('h2', 'article-title', article.title);
   title.tabIndex = -1;
   page.append(crumb, title, node('p', 'summary', article.description));
+  mountGuideMaps(page, article.id);
   if (article.id === 'tools') {
     mountTools(page);
     return page;
@@ -245,7 +247,9 @@ function draw(focusArticle = false) {
   }
   document.title = article ? article.title + ' · Гайды NEW' : 'Гайды Last Asylum: Plague · NEW';
   if (article) {
-    results.replaceChildren(articlePage(article));
+    const page = articlePage(article);
+    mountGuideVisuals(page, article.id);
+    results.replaceChildren(page);
     if (focusArticle) results.querySelector('h2').focus();
   } else {
     const pages = catalogue();
