@@ -50,7 +50,7 @@ export function mountHome(root, articleCount, sectionCount) {
     return line;
   });
   get('home-week').append(...rows);
-  get('home-stats').textContent = articleCount + ' гайда · ' + sectionCount + ' разделов · Главная обновлена 28 ноября 2026 года';
+  get('home-stats').textContent = articleCount + ' гайда · ' + sectionCount + ' разделов';
 
   mountHomeGiftCodes(root);
 

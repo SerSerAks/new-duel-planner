@@ -3,7 +3,7 @@ import { articles, extraSearch, links, sections } from './articles.mjs?v=cheese-
 import { additions } from './details.mjs';
 import { mountLiveClocks } from './full-planners.mjs';
 import { plannerFor } from './planners.mjs?v=guides-expanded-1';
-import { mountHome } from './home.mjs';
+import { mountHome } from './home.mjs?v=home-and-profile';
 import { mountChecklist } from './checklist.mjs';
 import { mountAllianceDuel } from './alliance-duel.mjs';
 import { mountEventsCalendar } from './events-calendar.mjs?v=cheese-trap-schedule';
@@ -224,9 +224,14 @@ function draw(focusArticle = false) {
   const article = byId.get(id);
   const showHome = !id && !selectedSection && !search.value.trim();
   const hero = get('home-hero');
+  const today = get('home-today-panel');
+  const profileLink = document.querySelector('.site-profile');
   stopPage?.();
   stopPage = undefined;
   hero.replaceChildren();
+  today.replaceChildren();
+  if (id === 'my-account') profileLink.setAttribute('aria-current', 'page');
+  else profileLink.removeAttribute('aria-current');
   for (const button of buttons) {
     button.setAttribute('aria-pressed', String(button.dataset.section === (article?.section || selectedSection)));
   }
@@ -236,14 +241,15 @@ function draw(focusArticle = false) {
     mountGuideVisuals(page, article.id);
     mountGuidePosters(page, article.id);
     results.replaceChildren(page);
-    if (focusArticle) results.querySelector('h2').focus();
+    if (focusArticle) results.querySelector('h2').focus({ preventScroll: true });
   } else {
     const pages = catalogue();
     if (id && id !== 'catalogue') pages.unshift(node('p', 'empty', 'Страница не найдена. Выберите гайд ниже.'));
     if (showHome) {
       hero.append(get('home-hero-template').content.cloneNode(true));
+      today.append(get('home-today-template').content.cloneNode(true));
       results.replaceChildren(get('home-dashboard-template').content.cloneNode(true));
-      stopPage = mountHome(results, articles.length, sections.length);
+      stopPage = mountHome(results.closest('main'), articles.length, sections.length);
       results.append(...pages);
     } else results.replaceChildren(...pages);
   }

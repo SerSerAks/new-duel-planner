@@ -5,22 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Русский справочник Last Asylum: Plague. Гайды для новичков, подготовка к событиям, герои, стройка и сезон.">
   <title>Гайды Last Asylum: Plague · NEW</title>
-  <link rel="stylesheet" href="guides.css?v=posters-1">
-  <script type="module" src="guides.js?v=cheese-trap-schedule"></script>
+  <link rel="stylesheet" href="guides.css?v=home-and-profile">
+  <link rel="stylesheet" href="../site-header.css?v=home-and-profile">
+  <script type="module" src="guides.js?v=home-and-profile"></script>
 </head>
 <body>
-  <header class="top">
-    <div class="frame top-inner">
-      <a class="brand" href="./" aria-label="Гайды NEW">NEW</a>
-      <span class="game">Last Asylum: Plague</span>
-      <nav aria-label="Навигация NEW">
+  <header class="site-header">
+    <div class="frame site-header-inner">
+      <a class="site-brand" href="./" aria-label="Главная NEW"><strong>NEW</strong><span>Last Asylum: Plague</span></a>
+      <nav class="site-nav" aria-label="Навигация NEW">
         <a href="./">Главная</a>
-        <a href="#/my-account">Мой профиль</a>
+        <a href="#/events-calendar">Расписание</a>
         <a href="#/daily-checklist">Чек-лист</a>
         <a href="#/tools">Инструменты</a>
         <a href="../">Дуэль</a>
         <a href="../squad-builder/">Отряды</a>
       </nav>
+      <a class="site-profile" href="#/my-account">Мой профиль</a>
     </div>
   </header>
   <main class="frame">
@@ -29,6 +30,7 @@
       <h1>Гайды по Last Asylum: Plague</h1>
       <p>Как развивать город, готовить отряды и набирать очки в событиях.</p>
     </section>
+    <div id="home-today-panel"></div>
     <div class="layout">
       <aside class="side" aria-label="Поиск и разделы">
         <label for="search">Поиск по гайдам</label>
@@ -44,18 +46,15 @@
       <div class="home-banner-copy">
         <p class="home-realm">Last Asylum: Plague · Королевство №431</p>
         <h1>Справочник альянса NEW</h1>
-        <p>Что делать сегодня, как подготовиться к событиям и кого поставить в отряд.</p>
         <div class="home-actions">
           <a class="home-primary" href="#/start-here">Впервые в NEW</a>
           <a href="#/catalogue">Все гайды</a>
-          <a href="#/tools">Инструменты</a>
         </div>
       </div>
     </section>
   </template>
-  <template id="home-dashboard-template">
-    <div class="home-view">
-      <section aria-labelledby="home-today">
+  <template id="home-today-template">
+      <section class="home-today" aria-labelledby="home-today">
         <h2 id="home-today">Сегодня в игре</h2>
         <div class="home-grid">
           <div class="home-card home-current">
@@ -94,9 +93,10 @@
             <a href="#/events-calendar">Обзор событий</a>
           </div>
         </div>
-        <p class="home-profile"><a href="#/my-account">Настроить мой игровой профиль</a></p>
       </section>
-
+  </template>
+  <template id="home-dashboard-template">
+    <div class="home-view">
       <p id="home-stats" class="home-stats"></p>
 
       <section class="home-section" aria-labelledby="home-notices">
@@ -873,7 +873,10 @@
       <h3 id="profile-summary-title">Что показывает профиль</h3>
       <p id="profile-realm" class="article-copy"></p>
       <div id="profile-result" class="home-grid"></div>
-      <p class="article-copy"><a href="#/server-timeline">Календарь моего королевства</a></p>
+      <div class="home-actions">
+        <a href="#/events-calendar">Расписание событий</a>
+        <a href="#/server-timeline">Календарь моего королевства</a>
+      </div>
     </section>
   </template>
   <template id="welcome-article">
@@ -894,7 +897,11 @@
 
       <section aria-labelledby="welcome-handbook">
         <h3 id="welcome-handbook">Как пользоваться справочником</h3>
-        <p>Если начали играть недавно, откройте <a href="#/first-week">план первой недели</a>. Для событий пользуйтесь поиском по названию, например «Дуэль», «Гонка за эликсиром» или «KvK». По <a href="#/server-timeline">календарю королевства</a> можно прикинуть даты открытий. Время своего сеанса или боя смотрите в карточке события и объявлениях NEW.</p>
+        <ol class="steps">
+          <li>Заполните <a href="#/my-account">«Мой профиль»</a>. Укажите королевство, дату его открытия, часовой пояс сервера и уровень Святилища. Сайт использует их для календаря и подсказок.</li>
+          <li>Откройте <a href="#/events-calendar">расписание событий</a>. Время своего сеанса или боя смотрите в карточке события и в объявлениях NEW.</li>
+          <li>Начните с <a href="#/first-week">плана первой недели</a>. За подробностями переходите в <a href="#/catalogue">гайды</a>, за расчётами — в <a href="#/tools">инструменты</a>.</li>
+        </ol>
       </section>
 
       <section aria-labelledby="welcome-routine">

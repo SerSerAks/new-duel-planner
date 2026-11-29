@@ -19,10 +19,6 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid 
 button, input { font: inherit; }
 button { cursor: pointer; }
 .frame { width: min(1140px, calc(100% - 40px)); margin-inline: auto; }
-.top { border-bottom: 1px solid var(--border); }
-.top-inner { min-height: 62px; display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-.brand { background: var(--gold); color: var(--ink); text-decoration: none; font-weight: 900; letter-spacing: .08em; padding: 6px 10px; }
-.top nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 13px; }
 .intro { padding: 46px 0 30px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
 h1, h2, h3, p { margin: 0; }
 h1, h2 { font-family: Georgia, serif; font-weight: 500; }
@@ -64,7 +60,6 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
   .layout { grid-template-columns: minmax(0, 1fr); gap: 17px; }
   #sections { display: flex; flex-wrap: wrap; gap: 4px; }
   .section-button { padding: 6px 8px; font-size: .9rem; background: var(--bg); }
-  .top-inner { gap: 8px; padding-block: 8px; }
 }
 .article-copy { line-height: 1.65; }
 .references { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 13px; color: var(--muted); }
@@ -80,16 +75,19 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .welcome-ranks dt { color: var(--gold); font-weight: 700; }
 .welcome-ranks dd { margin: 0; }
 #home-hero:not(:empty) + .intro { display: none; }
-.home-banner { margin: 20px 0; border: 1px solid var(--border); border-radius: 10px; min-height: 340px; display: flex; align-items: center; background: linear-gradient(90deg, #121413 0%, #141615c9 35%, transparent 76%), url('assets/new-home.jpg') center right / cover; }
-.home-banner-copy { padding: 32px 35px; max-width: 595px; }
-.home-banner-copy h1 { font-size: clamp(2.35rem, 5.5vw, 4.3rem); }
+.home-banner { margin: 16px 0 20px; border: 1px solid var(--border); border-radius: 10px; display: flex; align-items: center; background: linear-gradient(90deg, #121413 0%, #141615c9 35%, transparent 76%), url('assets/new-home.jpg') center right / cover; }
+.home-banner-copy { padding: 20px 28px; max-width: 595px; }
+.home-banner-copy h1 { font-size: clamp(1.95rem, 5.5vw, 3.45rem); }
+.home-banner .home-actions { margin-top: 10px; }
 .home-banner-copy p { margin: 12px 0; line-height: 1.55; }
 .home-realm { color: var(--gold); font-size: .9rem; }
 .home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-top: 20px; }
 .home-primary { padding: 9px 13px; border-radius: 5px; background: var(--gold); color: var(--ink); text-decoration: none; font-weight: 700; }
 .home-view { margin-bottom: 36px; }
-.home-view h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); }
+.home-today { margin-bottom: 26px; }
+.home-today h2, .home-view h2 { font-size: clamp(1.75rem, 4vw, 2.25rem); }
 .home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
+.home-today .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .home-card { background: var(--panel); border: 1px solid var(--border); border-radius: 7px; padding: 14px; min-width: 0; }
 .home-current { border-color: #92764c; }
 .home-card p, .home-section p { line-height: 1.48; margin: 7px 0; }
@@ -105,9 +103,10 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .home-codes li { display: flex; gap: 7px; justify-content: space-between; align-items: center; border: 1px solid var(--border); padding: 6px; border-radius: 5px; }
 .home-codes button { padding: 5px; color: var(--gold); background: var(--panel); border: 1px solid var(--border); border-radius: 4px; }
 @media (max-width: 540px) {
-  .home-banner { min-height: 285px; background-position: center right; }
   .home-banner-copy { padding: 18px; }
   .home-grid { grid-template-columns: 1fr; }
+  .home-today .home-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-today .home-current { grid-column: 1 / -1; }
   .home-notices li, .home-week li { grid-template-columns: 1fr; gap: 4px; }
 }
 .profile-edit p, .profile-advisory p { line-height: 1.55; }
