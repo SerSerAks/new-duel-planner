@@ -125,6 +125,154 @@
       </section>
     </div>
   </template>
+  <template id="new-server-template">
+    <div class="daily-board roadmap">
+      <section class="home-card" aria-labelledby="roadmap-context">
+        <h3 id="roadmap-context">Что определяет возраст королевства</h3>
+        <p>В первые недели открываются альянсовые режимы, города и новые герои. Игровой день можно посмотреть в Монументе, который открывается на Святилище 9. День открытия королевства считаем первым.</p>
+        <p>Возраст королевства и уровень Святилища проверяются отдельно. Например, Долина может появиться по календарю, но для входа всё равно нужно Святилище 15.</p>
+      </section>
+      <details class="references" id="roadmap-contents">
+        <summary>На этой странице</summary>
+        <nav class="home-actions" aria-label="Разделы дорожной карты">
+          <button class="reset" type="button" data-roadmap-jump="roadmap-current-title">Моё королевство</button>
+          <button class="reset" type="button" data-roadmap-jump="roadmap-calendar-title">Календарь</button>
+          <button class="reset" type="button" data-roadmap-jump="roadmap-turns-title">Главные вехи</button>
+          <button class="reset" type="button" data-roadmap-jump="roadmap-weeks-title">План по этапам</button>
+          <button class="reset" type="button" data-roadmap-jump="roadmap-heroes-title">Герои</button>
+          <button class="reset" type="button" data-roadmap-jump="roadmap-plan-title">План NEW</button>
+          <button class="reset" type="button" data-roadmap-jump="roadmap-faq-title">Вопросы</button>
+        </nav>
+      </details>
+      <section class="home-card roadmap-current" aria-labelledby="roadmap-current-title">
+        <h3 id="roadmap-current-title">Ваше королевство сейчас</h3>
+        <p id="roadmap-label"></p>
+        <p>Календарь берёт дату из <a href="#/my-account">«Моего профиля»</a>. Если день отличается от числа в Монументе, введите игровой день ниже.</p>
+        <form id="roadmap-form" class="roadmap-controls">
+          <label for="roadmap-age">День королевства</label>
+          <input type="number" id="roadmap-age" min="1" required inputmode="numeric">
+          <button class="home-primary" type="submit">Сохранить день в профиль</button>
+        </form>
+        <p id="roadmap-status" role="status"></p>
+        <h4>Что ждать в ближайшие две недели</h4>
+        <p id="roadmap-upcoming-empty"></p>
+        <ul class="steps" id="roadmap-upcoming"></ul>
+      </section>
+
+      <section class="home-card" aria-labelledby="roadmap-calendar-title">
+        <h3 id="roadmap-calendar-title">Календарь открытий</h3>
+        <p>«Ориентир» означает, что дата основана на наблюдениях. «Расчёт» привязан к дню недели. Итоговое время и допуск показывает игра.</p>
+        <div class="roadmap-controls">
+          <label for="roadmap-category">Показать</label>
+          <select id="roadmap-category"><option value="">Все открытия</option></select>
+          <p id="roadmap-table-count" role="status"></p>
+        </div>
+        <div class="roadmap-scroll" tabindex="0" aria-label="Таблица календаря открытий">
+          <table class="roadmap-table">
+            <thead><tr><th scope="col">День</th><th scope="col">Дата</th><th scope="col">Открытие</th><th scope="col">Что проверить</th></tr></thead>
+            <tbody id="roadmap-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="home-card" aria-labelledby="roadmap-turns-title">
+        <h3 id="roadmap-turns-title">Главные вехи первых 60 дней</h3>
+        <ol class="daily-timeline roadmap-turns">
+          <li><strong>1–7</strong><span>Развивайте Святилище, вступите в альянс и откройте ежедневные режимы. Сохраняйте часть ускорений на Дуэль.</span></li>
+          <li><strong>Пн с 8-го дня</strong><span>Ранний ориентир первой AvA. Внутрисерверный формат помогает отработать тематические дни и общие цели перед межсерверными матчами.</span></li>
+          <li><strong>12–21</strong><span>Следите за регистрацией в Долину, Гонку за эликсиром и Каньон. Задания Сокола помогают собрать улики для Осады нежити.</span></li>
+          <li><strong>27</strong><span>Ориентир первого Королевского переполоха. Победивший альянс получает трон, его лидер становится королём.</span></li>
+          <li><strong>Около 29</strong><span>В Монументе ожидается анонс KvK. Отдельно проверьте переход Дуэли и караванов на межсерверный формат.</span></li>
+          <li><strong>35–48</strong><span>Окно первого боя KvK по KMA. Уточните конкретную субботу, соперника и неделю набора очков.</span></li>
+          <li><strong>50+</strong><span>Проверьте условия допуска и регистрацию в Лигу альянсов. Доступ по возрасту сам по себе не означает, что матч уже назначен.</span></li>
+        </ol>
+      </section>
+
+      <section class="home-card" aria-labelledby="roadmap-weeks-title">
+        <h3 id="roadmap-weeks-title">Что делать на каждом этапе</h3>
+        <details open>
+          <summary>Дни 1–7. Святилище, альянс и отряд</summary>
+          <p>Продвигайте один основной отряд. Держите стройку и исследования в работе и выполняйте доступные задания Сокола. На отдельных стартах игроки добирались до Святилища 20 за 5–6 дней. Это пример темпа, а не требование NEW.</p>
+          <div class="roadmap-scroll" tabindex="0" aria-label="Таблица дней 1–7"><table class="roadmap-table" data-roadmap-table="roadmap-week-0"></table></div>
+        </details>
+        <details>
+          <summary>Дни 8–14. Первая Дуэль и регистрация на события</summary>
+          <p>Узнайте правила своего матча в «Теме дня». Синтия приходит через колесо, а Шэдоу — через пропуск. Стремитесь к Святилищу 15 для Долины и Эликсира. Слоты и состав на Гонку сверяйте в LOLKA.</p>
+          <div class="roadmap-scroll" tabindex="0" aria-label="Таблица дней 8–14"><table class="roadmap-table" data-roadmap-table="roadmap-week-1"></table></div>
+        </details>
+        <details>
+          <summary>Дни 15–28. Осада, Каньон и первый трон</summary>
+          <p>Готовьте три отряда для заявки на Каньон. В первые три недели R4/R5 обсуждают с другими альянсами города и трон. До первого Королевского переполоха уточните роли в бою и договорённости в объявлениях NEW.</p>
+          <div class="roadmap-scroll" tabindex="0" aria-label="Таблица дней 15–28"><table class="roadmap-table" data-roadmap-table="roadmap-week-2"></table></div>
+        </details>
+        <details>
+          <summary>Дни 29–60. Межсерверные матчи и первый KvK</summary>
+          <p>Запишите отдельно дату анонса, начало подготовки и день боя. Запасите ускорения под нужные этапы и щит к боевой субботе. Для первого KvK ориентир по развитию — войска T9, если ваш темп это позволяет.</p>
+          <div class="roadmap-scroll" tabindex="0" aria-label="Таблица дней 29–60"><table class="roadmap-table" data-roadmap-table="roadmap-week-3"></table></div>
+        </details>
+        <details>
+          <summary>После 60-го дня. Поздние герои, руны и Эра</summary>
+          <p>Проверьте пополнение Таверны и уровни Сырной ловушки. После анонса Эры ориентируйтесь на её собственный календарь: «день Эры» считается от начала сезона.</p>
+          <div class="roadmap-scroll" tabindex="0" aria-label="Таблица после 60-го дня"><table class="roadmap-table" data-roadmap-table="roadmap-later"></table></div>
+        </details>
+      </section>
+
+      <section class="home-card" aria-labelledby="roadmap-heroes-title">
+        <h3 id="roadmap-heroes-title">Когда выходят UR-герои</h3>
+        <p>Шкала показывает ориентир первого появления по дорожной карте KMA. Пропуск, колесо и появление героя в обычном найме могут приходиться на разные дни. Сверяйте свой Рубеж и список Таверны.</p>
+        <ol class="roadmap-heroes" id="roadmap-heroes"></ol>
+      </section>
+
+      <section class="home-card" aria-labelledby="roadmap-plan-title">
+        <h3 id="roadmap-plan-title">План NEW для молодого королевства</h3>
+        <p>К первой AvA договоритесь, в какие дни тратить материалы. До первого Королевского переполоха распределите задачи по городу, башням и гарнизонам. Придворные должности дают бонусы развитию. Заранее уточните, как король будет выдавать должности.</p>
+        <h4>Куда вкладывать ранние фрагменты</h4>
+        <ol class="steps">
+          <li><strong>Марлена.</strong> Приоритет по урону в раннем отряде воинов. Для целевой прокачки можно использовать 10 звёзд как ориентир из гайда KMA.</li>
+          <li><strong>Артур.</strong> Ранний танк. Укрепляйте передний ряд, ориентир — 7–8 звёзд, если этого хватает, чтобы пережить бой.</li>
+          <li><strong>Харпер.</strong> Поддержка воинов. Проверьте пропуск около 22-го дня и найм около 31-го, прежде чем тратить универсальные фрагменты.</li>
+        </ol>
+        <p>Играете без доната — используйте бесплатные прокруты Синтии и Джокера. Если собираете воинов, оставьте билеты до появления Харпера в найме. Если смотрите пропуски, проверьте Шэдоу около 8-го дня, Анни около 15-го, Харпера около 22-го и Даскала около 29-го. <a href="#/hero-tier-list">Роли и приоритеты героев</a></p>
+        <div class="home-grid">
+          <div>
+            <h4>Подготовьте заранее</h4>
+            <ul class="steps">
+              <li>Сверьте день в Монументе и сохраните его в профиле.</li>
+              <li>Выполняйте задания Сокола, чтобы набирать очки Дуэли и собирать улики для Осады.</li>
+              <li>Цель на вторую неделю — Святилище 15. Перед первым KvK проверьте путь к T9.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Типичные ошибки</h4>
+            <ul class="steps">
+              <li>Распределить редкие фрагменты между слишком многими героями. Выберите двух или трёх для главного отряда.</li>
+              <li>Оставить переговоры по городам до первого боя за трон.</li>
+              <li>Ждать набега в первой AvA или взять дату боя KvK из дня анонса.</li>
+              <li>Перенести день из чужого сезона в календарь своего королевства.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-card" aria-labelledby="roadmap-faq-title">
+        <h3 id="roadmap-faq-title">Короткие ответы</h3>
+        <details open><summary>Что такое AvA и когда первая Дуэль?</summary><p>AvA называют Дуэль альянсов. По модели KMA ранний ориентир — первый понедельник с 8-го дня. Другой календарь приводит 18-й день. Подтверждение смотрите в карточке события. <a href="#/ava">Гайд по AvA</a></p></details>
+        <details><summary>Когда первый KvK?</summary><p>Около 29-го дня проверьте анонс Войны королевств. Для боя ожидайте одну из суббот в окне 35–48-го дня по модели KMA. Когда матч назначат, подтвердите дату и этапы по карточке события. <a href="#/kingdom-war">Гайд по Войне королевств</a></p></details>
+        <details><summary>Где найти день королевства?</summary><p>Откройте Монумент. Если Монумент ещё недоступен, уточните день у R4/R5. В некоторых сторонних календарях отсчёт начинается с нуля. Сверяйтесь с Монументом и Рубежом.</p></details>
+        <details><summary>Когда начинается Эра Возрождения?</summary><p>По опыту, описанному KMA, ориентир — дни 136–160. Королевства подключают группами. Анонс появляется примерно за 5 дней. <a href="#/era">Как устроена Эра</a></p></details>
+      </section>
+      <details class="references">
+        <summary>Источники и расхождения</summary>
+        <ul class="links">
+          <li><a href="https://kma-alliance.github.io/#/new-server">Дорожная карта KMA</a> — ранние окна, очередь героев и наблюдения о первых матчах.</li>
+          <li><a href="https://last-asylum-unofficial.co.uk/ServerAge">Server Age</a> даёт другие ориентиры для первой Дуэли и Эликсира. <a href="https://madmoo.gg/plague/guide/game-cycle">Madmoo</a> указывает ряд героев на более ранние дни.</li>
+          <li><a href="https://wiki-last-asylum.com/en/wiki/royal-city">Королевский переполох и анонс KvK</a> и <a href="https://wiki-last-asylum.com/en/wiki/special-events">пороги особых событий</a>.</li>
+          <li><a href="https://lastasylum.gg/ru/events/canyon-conquest">Условия Каньона</a> и <a href="https://lastasylum.gg/ru/guides/elixir-scramble">условия Эликсира</a>.</li>
+          <li><a href="https://lastasylum.gg/en/era">Календарь Эры Возрождения</a>.</li>
+        </ul>
+      </details>
+    </div>
+  </template>
   <template id="daily-template">
     <div class="daily-board">
       <section class="home-card daily-today" aria-labelledby="daily-phase">

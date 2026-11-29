@@ -160,3 +160,18 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .daily-timers ul { list-style: none; padding: 0; margin: 8px 0 0; }
 .daily-timers li { display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(2rem, 1fr) max-content; align-items: center; gap: 10px; padding-block: 4px; }
 .daily-timers meter { width: 100%; }
+
+.roadmap-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-block: 12px; }
+.roadmap-controls input, .roadmap-controls select { max-width: 100%; padding: 8px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 5px; }
+.roadmap-controls input { width: 7ch; }
+.roadmap-scroll { width: 100%; overflow-x: auto; margin-top: 8px; }
+.roadmap-table { border-collapse: collapse; width: 100%; min-width: 36rem; font-size: .9rem; }
+.roadmap-table th, .roadmap-table td { border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; padding: 8px; }
+.roadmap-table td:first-child { white-space: nowrap; }
+.roadmap-table th { color: var(--gold); }
+.roadmap-tag { display: block; color: var(--muted); margin-top: 4px; }
+.roadmap h4 { margin: 14px 0 8px; }
+.roadmap-current { border-inline-start: 3px solid var(--gold); }
+.roadmap-heroes { list-style: none; padding: 0; margin: 10px 0 0; }
+.roadmap-heroes li { display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(2rem, 1fr) max-content; gap: 10px; align-items: center; padding-block: 5px; }
+.roadmap-heroes meter { width: 100%; }

@@ -3,6 +3,7 @@ import { additions } from './details.mjs';
 import { plannerFor } from './planners.mjs';
 import { mountHome } from './home.mjs';
 import { mountChecklist } from './checklist.mjs';
+import { mountNewServer } from './new-server.mjs';
 import { mountProfile, profileAdvisory } from './profile.mjs';
 
 const get = id => document.getElementById(id);
@@ -100,6 +101,19 @@ function articlePage(article) {
     page.append(get('welcome-article').content.cloneNode(true));
     const related = additions.get(article.id).related.map(id => [byId.get(id).title, '#/' + id]);
     page.append(node('h3', '', 'Что почитать дальше'), linkList(related));
+    return page;
+  }
+  if (article.id === 'new-server') {
+    mountNewServer(page);
+    const related = ['ava', 'kingdom-war', 'first-week', 'server-timeline'].map(id => [byId.get(id).title, '#/' + id]);
+    page.append(node('h3', '', 'Читайте также в NEW'), linkList(related));
+    const navigation = node('nav', 'home-actions');
+    navigation.setAttribute('aria-label', 'Соседние гайды');
+    navigation.append(
+      anchor('← ' + byId.get('first-week').title, '#/first-week'),
+      anchor(byId.get('daily-checklist').title + ' →', '#/daily-checklist'),
+    );
+    page.append(navigation);
     return page;
   }
   if (article.id === 'daily-checklist') {
