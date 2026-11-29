@@ -9,7 +9,7 @@
 <script src="planner.js" defer></script>
 </head>
 <body>
-<header class="mast"><div class="wrap mast-inner"><span class="mark">NEW</span><span>Last Asylum: Plague</span><span class="realm">Королевство №431</span><a href="squad-builder/">Конструктор отряда</a><a href="guides/">Гайды</a></div></header>
+<header class="mast"><div class="wrap mast-inner"><span class="mark">NEW</span><span>Last Asylum: Plague</span><span class="realm">Королевство №431</span><a href="squad-builder/">Конструктор отряда</a><a href="guides/#/alliance-duel">Гайд по Дуэли</a><a href="guides/">Все гайды</a></div></header>
 <main class="wrap">
   <section class="hero">
     <h1>Дуэль альянсов</h1>
@@ -19,26 +19,34 @@
   <div class="layout">
     <section class="sheet" aria-labelledby="day-title">
       <header class="day-head"><h2 id="day-title"></h2><p id="preparation"></p></header>
-      <div class="fields-head" aria-hidden="true"><span>Действие</span><span>Количество</span></div>
+      <div class="final-options" id="final-options" hidden>
+        <label for="final-mode">Тема шестого дня в игре</label>
+        <select id="final-mode">
+          <option value="development">Полное развитие II</option>
+          <option value="raid">Набег на врага</option>
+        </select>
+      </div>
+      <p id="raid-summary" class="final-options" hidden>Для набега нужны ставки из его карточки. В недельной сумме при выборе набега учитываются дни 1–5. Введённый план «Полного развития II» доступен при переключении обратно.</p>
+      <div class="fields-head" id="fields-head" aria-hidden="true"><span>Действие</span><span>Количество</span></div>
       <form id="actions" aria-label="Действия дня"></form>
     </section>
     <aside class="score" aria-labelledby="score-label">
       <h2 id="score-label">Очки за день</h2>
       <output id="points" aria-live="polite">0</output>
-      <div class="goal">
+      <div class="goal" id="goal">
         <label for="target">Цель на день</label>
         <input id="target" type="number" inputmode="numeric" min="0" step="1" max="100000000" placeholder="Порог сундука из игры">
         <progress id="progress" value="0" max="1" aria-label="Прогресс к цели" hidden></progress>
         <p id="difference" aria-live="polite"></p>
       </div>
-      <div class="week"><span>Запланировано за неделю</span><strong id="total">0</strong></div>
+      <div class="week"><span id="total-label">Запланировано за неделю</span><strong id="total">0</strong></div>
       <button type="button" id="clear" class="clear">Очистить этот день</button>
       <p class="saving" id="saving">Ввод сохраняется в этом браузере.</p>
     </aside>
   </div>
   <footer>
-    <p>Коэффициенты взяты из «Темы дня» королевства №431. Очки считаются по доступным строкам, общая сумма в игре может отличаться. Перед тратами сверяйте текущий этап и порог награды в игре.</p>
-    <p><a href="https://kma-alliance.github.io/#/duel-planner">Планировщик KMA</a> · <a href="https://lastasylum.gg/en/events/alliance-duel">Справочник по этапам</a></p>
+    <p>Ставки взяты из скриншотов «Темы дня» №431. Исследования в ветке Дуэли меняют начисление по отдельным действиям. Для значков навыка в день 4 используем ставку 16,5 из дня 6 как ориентир. В поле алмазов указывайте количество алмазов из уже запланированных покупок. Сверяйте свои ставки и порог награды в игре.</p>
+    <p><a href="guides/#/alliance-duel">План по дням для NEW</a> · <a href="https://lastasylum.gg/en/events/alliance-duel">Справочник по этапам</a></p>
   </footer>
 </main>
 </body>

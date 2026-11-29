@@ -64,3 +64,8 @@ a { color: var(--gold); }
   .day-head { padding-inline: 15px; }
   .mast-inner { gap: 8px; flex-wrap: wrap; padding-block: 8px; }
 }
+
+[hidden] { display: none !important; }
+.final-options { padding: 12px 16px; }
+.final-options label { display: block; margin-bottom: 6px; }
+.final-options select { max-width: 100%; padding: 8px; font: inherit; color: inherit; background: #202927; border: 1px solid #66766e; border-radius: 5px; }

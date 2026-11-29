@@ -1,6 +1,8 @@
 'use strict';
 
-const falcon = ['Задания Сокола', 20000];
+const falcon = ['Сданные задания Сокола', 20000];
+const purchase = ['Алмазы из приобретённых наборов', 30];
+const skillBadge = ['Значки навыка', 16.5];
 const antitoxin = ['Противоядие, порции по 660', 1.6];
 const raven = [['Воронья эссенция', 4125], ['Вороний плод', 4.9]];
 const gathering = [['Зерно, порции по 100', 8.2], ['Древесина, порции по 100', 8.2], ['Травы, порции по 60', 8.2]];
@@ -15,12 +17,12 @@ const chests = [1815, 5445, 16500, 49500, 148500, 445500, 1336500].map((points, 
 const troops = Array.from({ length: 10 }, (_, i) => ['Обученные солдаты, ур. ' + (i + 1), 35 + 17.5 * i]);
 
 const days = [
-  ['Пн', 'Ворон', 'С вечера воскресенья оставьте награды Сокола и отправьте отряды на сбор с возвращением после смены этапа.', [falcon, ...raven, ['Потраченная энергия', 247.5], antitoxin, ...gathering]],
-  ['Вт', 'Строительство', 'Запустите длинные стройки заранее. Готовые здания оставьте с молотком до вторника. Проверьте, есть ли UR-караваны и операции.', [...building, ...caravans]],
-  ['Ср', 'Исследования', 'Подготовьте Сокола со вторника. Сундуки Ворона, свитки и ускорения исследований оставьте до среды.', [falcon, ...research, ['Свитки обучения', 495], ...chests]],
-  ['Чт', 'Герои', 'Оставьте найм и фрагменты героев до четверга. Вечером подготовьте Сокола и запустите тренировку с окончанием в пятницу.', [...heroes, antitoxin]],
-  ['Пт', 'Войска', 'Заберите Сокола и завершите тренировку. Здесь также идут в зачёт стройки, исследования и их ускорения.', [falcon, training, ...troops, ...building, ...research]],
-  ['Сб', 'Финал', 'Расчёт для этапа «Полное развитие II». Если в игре другая тема финала, сверьте её условия перед тратами.', [...caravans, ...heroes, ['Значки навыка', 16.5], ...raven, antitoxin, ...gathering, ...building, ...research, training, ['Ускорения лечения, мин', 100]]],
+  ['Пн', 'Ворон', 'С вечера воскресенья оставьте награды Сокола и отправьте отряды на сбор с возвращением после смены этапа.', [falcon, ...raven, ['Потраченная энергия', 247.5], antitoxin, ...gathering, purchase]],
+  ['Вт', 'Строительство', 'Запустите длинные стройки заранее. Готовые здания оставьте с молотком до вторника. Проверьте, есть ли UR-караваны и операции.', [...building, ...caravans, purchase]],
+  ['Ср', 'Исследования', 'Подготовьте Сокола со вторника. Сундуки Ворона, свитки и ускорения исследований оставьте до среды.', [falcon, ...research, ['Свитки обучения', 495], ...chests, purchase]],
+  ['Чт', 'Герои', 'Оставьте найм и фрагменты героев до четверга. Вечером подготовьте Сокола и запустите тренировку с окончанием в пятницу.', [...heroes, antitoxin, skillBadge, purchase]],
+  ['Пт', 'Войска', 'Заберите Сокола и завершите тренировку. Здесь также идут в зачёт стройки, исследования и их ускорения.', [falcon, training, ...troops, ...building, ...research, purchase]],
+  ['Сб', 'Финал', 'Расчёт для этапа «Полное развитие II». Если в игре другая тема финала, сверьте её условия перед тратами.', [...caravans, ...heroes, skillBadge, ...raven, antitoxin, ...gathering, ...building, ...research, training, ['Ускорения лечения, мин', 100], purchase]],
 ];
 
 const $ = id => document.getElementById(id);
@@ -59,6 +61,7 @@ class Planner {
     });
     $('days').replaceChildren(...this.buttons);
 
+    $('final-mode').addEventListener('change', () => this.select(this.day));
     $('actions').addEventListener('submit', event => event.preventDefault());
     $('target').addEventListener('input', event => {
       this.plans[this.day].target = quantity(event.target.value);
@@ -82,10 +85,20 @@ class Planner {
     this.buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === day)));
     const [weekday, title, preparation, actions] = days[day];
     const plan = this.plans[day];
+    const isFinal = day === days.length - 1;
+    const isRaid = isFinal && this.raidSelected();
+    $('final-options').hidden = !isFinal;
+    $('raid-summary').hidden = !isRaid;
+    $('fields-head').hidden = isRaid;
+    $('actions').hidden = isRaid;
+    $('goal').hidden = isRaid;
+    $('clear').hidden = isRaid;
     $('day-title').textContent = weekday + ' / ' + title;
-    $('preparation').textContent = preparation;
+    $('preparation').textContent = isRaid
+      ? 'Сверьте список задач и их ставки прямо в «Теме дня» набега.'
+      : preparation;
     $('target').value = plan.target || '';
-    $('actions').replaceChildren(...actions.map(([name, rate], i) => {
+    $('actions').replaceChildren(...(isRaid ? [] : actions).map(([name, rate], i) => {
       const row = document.createElement('label');
       row.className = 'field';
       const nameplate = document.createElement('span');
@@ -127,12 +140,19 @@ class Planner {
     }
   }
 
+  raidSelected() {
+    return $('final-mode').value === 'raid';
+  }
+
   renderScore() {
     const scores = days.map(([, , , items], i) => pointTenths(items, this.plans[i].amounts));
+    const raid = this.raidSelected();
+    const quietDays = raid ? scores.slice(0, -1) : scores;
     const score = scores[this.day];
     const target = this.plans[this.day].target * 10;
-    $('points').textContent = text(score / 10);
-    $('total').textContent = text(scores.reduce((sum, value) => sum + value, 0) / 10);
+    $('points').textContent = raid && this.day === days.length - 1 ? '—' : text(score / 10);
+    $('total-label').textContent = raid ? 'Запланировано за дни 1–5' : 'Запланировано за неделю';
+    $('total').textContent = text(quietDays.reduce((sum, value) => sum + value, 0) / 10);
     $('progress').hidden = !target;
     $('progress').max = target || 1;
     $('progress').value = Math.min(score, target);

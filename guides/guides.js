@@ -103,6 +103,12 @@ function articlePage(article) {
     page.append(node('h3', '', 'Что почитать дальше'), linkList(related));
     return page;
   }
+  if (article.id === 'alliance-duel') {
+    page.append(get('alliance-duel-template').content.cloneNode(true));
+    const related = additions.get(article.id).related.map(id => [byId.get(id).title, '#/' + id]);
+    page.append(node('h3', '', 'Читайте также в NEW'), linkList(related));
+    return page;
+  }
   if (article.id === 'new-server') {
     mountNewServer(page);
     const related = ['ava', 'kingdom-war', 'first-week', 'server-timeline'].map(id => [byId.get(id).title, '#/' + id]);
