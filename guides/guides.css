@@ -201,3 +201,22 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .duel-thresholds { margin-top: 12px; }
 .duel-thresholds ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr)); gap: 7px; padding-left: 22px; }
 .duel-thresholds li { padding: 4px 0; }
+
+.events-board h4 { margin: 12px 0 6px; }
+.events-board .duel-day-card h4 { margin: 3px 0 6px; color: var(--gold); }
+.events-board .duel-day-card p + .home-actions { margin-top: 8px; }
+.events-board .duel-day-card p:nth-of-type(2) { color: var(--text); }
+.events-board .duel-day-card .home-actions { font-size: .85rem; gap: 4px 9px; }
+.events-level-chart { margin: 12px 0; }
+.events-level-chart figcaption { font-weight: 700; }
+.events-level-chart ol { padding: 0; margin: 9px 0 0; list-style: none; }
+.events-level-chart li { display: grid; grid-template-columns: 2ch minmax(2rem, .5fr) minmax(0, 2fr); align-items: start; gap: 10px; border-bottom: 1px solid var(--border); padding: 8px 0; }
+.events-level-chart li > span { font-weight: 700; color: var(--gold); }
+.events-level-chart meter { width: 100%; }
+.events-level-chart li p { margin: 2px 0 0; color: var(--muted); font-size: .85rem; }
+.events-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(235px, 100%), 1fr)); gap: 10px; }
+.events-filters label { display: grid; min-width: 0; gap: 4px; }
+.events-filters select { min-width: 0; max-width: 100%; border: 1px solid #68776f; border-radius: 5px; color: var(--text); background: var(--bg); padding: 8px; font: inherit; }
+.events-catalogue { margin-top: 0; }
+.event-table th[scope=row] { min-width: 10rem; }
+.event-table td:first-child { white-space: normal; }

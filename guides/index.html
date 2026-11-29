@@ -125,6 +125,100 @@
       </section>
     </div>
   </template>
+  <template id="events-calendar-template">
+    <div class="daily-board events-board">
+      <section class="home-card duel-overview" aria-labelledby="events-intro">
+        <h3 id="events-intro">Календарь недели NEW</h3>
+        <p>Проверьте, что идёт сегодня, какие события доступны вашему Святилищу и где нужна заявка. У каждого режима есть ссылка на гайд NEW.</p>
+        <dl class="duel-metrics">
+          <div><dt>Смена серверного дня</dt><dd>00:00 сервера</dd></div>
+          <div><dt>Дуэль альянсов</dt><dd>6 дней</dd></div>
+          <div><dt>Король демонов</dt><dd>Обычно ср и сб</dd></div>
+          <div><dt>Осада нежити</dt><dd>Ориентир 48 ч между запусками</dd></div>
+        </dl>
+        <p class="home-muted">При UTC−2 полночь сервера приходится на 05:00 МСК. Таймер конкретного события может отличаться. В объявлении всегда указывайте часовой пояс.</p>
+        <div class="home-actions">
+          <a class="home-primary" href="#/new-server">Рубеж и календарь №431</a>
+          <a href="#/time-zones">Время сервера</a>
+          <a href="#/daily-checklist">Ежедневный чек-лист</a>
+        </div>
+      </section>
+      <details class="references">
+        <summary>На этой странице</summary>
+        <nav class="home-actions" aria-label="Разделы календаря">
+          <button class="reset" type="button" data-events-jump="events-week-title">Неделя по дням</button>
+          <button class="reset" type="button" data-events-jump="events-level-title">Уровни допуска</button>
+          <button class="reset" type="button" data-events-jump="events-filters-title">Все события</button>
+          <button class="reset" type="button" data-events-jump="events-431-title">Данные №431</button>
+          <button class="reset" type="button" data-events-jump="events-questions">Вопросы</button>
+        </nav>
+      </details>
+
+      <section class="home-card" aria-labelledby="events-week-title">
+        <h3 id="events-week-title">Неделя по дням</h3>
+        <p>Подсвечен день по времени из профиля. Карточки показывают типовой цикл. Перед тратой ресурсов или выходом на бой сверьте открытые события.</p>
+        <ol class="duel-week-grid" id="events-week"></ol>
+        <h4>Что проверять при каждом входе</h4>
+        <p>Раунды «Битвы на выживание», бесплатные бои Арены, секретные операции, задания Сокола и караваны. Слоты Долины смотрите в те дни, когда она открыта.</p>
+        <h4>Когда время назначает игра или альянс</h4>
+        <p>Для Королевского переполоха и Войны королевств ориентируйтесь на карточку матча. В KvK отдельно запишите начало набора очков и время боя. Суббота встречается в типовом цикле, но точную дату определяет ваш матч.</p>
+        <p>Охотничий бой, Экспедицию альянса, Сырную ловушку, Осаду нежити и сборы на боссов «Опыта пандемии» или лидеров воров ищите в игровой почте и в #расписание-ивентов в LOLKA.</p>
+      </section>
+
+      <section class="home-card" aria-labelledby="events-level-title">
+        <h3 id="events-level-title">С какого Святилища доступно</h3>
+        <figure class="events-level-chart">
+          <figcaption>Уровень Святилища и связанные режимы</figcaption>
+          <ol id="events-level-bars"></ol>
+        </figure>
+        <p class="home-muted">Уровень города — одна из проверок. Для альянсовых событий могут потребоваться возраст королевства, место в рейтинге, регистрация или выбранная сложность.</p>
+      </section>
+
+      <section class="home-card" aria-labelledby="events-filters-title">
+        <h3 id="events-filters-title">Найти событие</h3>
+        <div class="events-filters">
+          <label for="events-search">Название или условие<input type="search" id="events-search" placeholder="Например, Долина или 48 ч" autocomplete="off"></label>
+          <label for="events-filter">Категория<select id="events-filter"><option value="">Все категории</option></select></label>
+        </div>
+        <p id="events-count" role="status"></p>
+        <p id="events-empty" hidden>По этим условиям событий нет. Измените запрос или категорию.</p>
+      </section>
+      <div class="daily-board events-catalogue" id="events-catalogue"></div>
+
+      <section class="home-card" aria-labelledby="events-431-title">
+        <h3 id="events-431-title">Что подтверждено для №431</h3>
+        <dl class="daily-week">
+          <dt>21-й день</dt><dd>Рубеж показывает Гонку за эликсиром, Завоевание каньона, Охотничий бой, Сырную ловушку ур. 5 и Осаду города VI. Конкретное время событий проверьте отдельно.</dd>
+          <dt>27-й день</dt><dd>Рубеж показывает Королевский переполох. Время боя — в игровой карточке.</dd>
+          <dt>29-й день</dt><dd>Рубеж показывает анонс Войны королевств и открытие межсерверной торговли.</dd>
+        </dl>
+        <h4>Долина кристальных скоплений</h4>
+        <p>На скриншоте №431 за 28 ноября в режиме «Местное время» были четыре слота. Вход закрывался через 20 минут после начала. Для следующей Долины откройте выбор слота заново.</p>
+        <ul class="steps">
+          <li>29 ноября 2026 года — 07:00–07:30, 14:00–14:30, 23:00–23:30.</li>
+          <li>30 ноября 2026 года — 04:00–04:30.</li>
+        </ul>
+        <div class="home-actions"><a href="#/crystal-valley">Как выбрать слот Долины</a><a href="#/new-server">Все даты по Рубежу №431</a></div>
+      </section>
+
+      <section class="home-card" aria-labelledby="events-questions">
+        <h3 id="events-questions">Короткие ответы</h3>
+        <details open><summary>Какие события ставить в приоритет?</summary><p>Дни Дуэли, задания на Короля демонов в неделю активного KvK и общие сборы, в которые вас записали. Дополнительно проверьте события с ограниченным окном входа.</p></details>
+        <details><summary>События нет на экране. Что проверить?</summary><p>Сначала уровень Святилища, затем возраст королевства и условия альянса. Если режим уже должен быть доступен, проверьте, не закрылась ли регистрация и объявлен ли слот.</p></details>
+        <details><summary>Где смотреть время запуска, если его выбирает альянс?</summary><p>В почте альянса и канале #расписание-ивентов в LOLKA. Для командного сбора указывайте дату, время и часовой пояс. <a href="#/time-zones">Как пересчитать время</a></p></details>
+      </section>
+
+      <details class="references">
+        <summary>Источники</summary>
+        <ul class="links">
+          <li><a href="https://kma-alliance.github.io/#/events-calendar">Every Event at a Glance · KMA</a> — структура обзора и ориентиры недели.</li>
+          <li><a href="https://lastasylum.gg/en/events">Данные событий и условия участия</a> · <a href="https://wiki-last-asylum.com/en/wiki/special-events">Условия особых событий</a>.</li>
+          <li><a href="https://lastasylum.gg/en/events/canyon-conquest">Правила Каньона</a> · <a href="https://lastasylum.gg/en/events/elixir-scramble">Правила Эликсира</a> · <a href="https://lastasylum.gg/en/events/undead-siege">Условия Осады</a>.</li>
+          <li>Игровые скриншоты NEW: выбор сеанса Долины от 28 ноября и Рубеж №431 от 29 ноября 2026 года.</li>
+        </ul>
+      </details>
+    </div>
+  </template>
   <template id="alliance-duel-template">
     <div class="daily-board duel-guide">
       <section class="home-card duel-overview" aria-labelledby="duel-week-title">
