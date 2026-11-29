@@ -1,12 +1,18 @@
 // Run with Playwright installed and Chromium available:
 // PLAYWRIGHT_MODULE=/path/to/playwright/index.mjs CHROME_PATH=/path/to/chrome node scripts/render-guide-posters.mjs
-// Add --quick to render the event cheat sheets.
-import { mkdir } from 'node:fs/promises';
+// Add --quick for the event cheat sheets, or --duel for the seven illustrated days.
+import { mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { diagrams, posters } from '../guides/poster-data.mjs';
 import { quickEventPosters } from '../guides/quick-event-data.mjs';
 
-const selected = process.argv.includes('--quick') ? quickEventPosters : posters;
+const duel = quickEventPosters.filter(poster => poster.illustrated);
+const selected = process.argv.includes('--duel') ? duel
+  : process.argv.includes('--quick') ? quickEventPosters : posters;
+const duelArt = selected.some(poster => poster.illustrated)
+  ? await readFile(new URL('../guides/assets/duel-art-atlas.png', import.meta.url))
+  : null;
+const duelAtlasHeight = duelArt && (420 * 4 * duelArt.readUInt32BE(20)) / duelArt.readUInt32BE(16);
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const out = new URL('../guides/assets/posters/', import.meta.url);
@@ -110,6 +116,28 @@ function blocks(lines) {
   }).join('');
 }
 
+const duelColors = ['#b9e1ff', '#ffc473', '#a8e3ee', '#ace8be', '#efd19b', '#ffbcb0', '#f6d899'];
+const duelArtFocus = [.04, .56, .45, .03, .36, .35, .4];
+
+function duelLayout(poster) {
+  const index = duel.indexOf(poster);
+  const [weekday, phase] = poster.title.split(' · ');
+  const day = index < 6 ? 'День ' + (index + 1) + ' · ' + weekday : weekday;
+  const artX = -420 * (index % 4);
+  const tileHeight = duelAtlasHeight / 2;
+  const artY = (265 - tileHeight) * duelArtFocus[index] - Math.floor(index / 4) * tileHeight;
+  const art = 'data:image/png;base64,' + duelArt.toString('base64');
+  const tasks = poster.lines.filter(line => line.startsWith('*'));
+  const note = poster.lines.find(line => line.startsWith('!'))?.slice(1);
+  return `<main class="duel" style="--accent:${duelColors[index]}">
+    <header><div class="duel-art" style="background-image:url(${art});background-position:${artX}px ${artY}px"></div>
+      <div class="duel-heading"><span class="brand">NEW</span><span class="duel-series">${esc(poster.subtitle)}</span>
+      <p>${esc(day)}</p><h1>${esc(phase)}</h1></div></header>
+    <div class="blocks">${blocks(tasks)}</div>
+    ${note ? `<aside>${icon('flag')}<span>${esc(note)}</span></aside>` : ''}
+  </main>`;
+}
+
 const style = `
   *{box-sizing:border-box}html,body{margin:0;background:#141a19;color:#f1eee5}body{font:24px/1.35 "Trebuchet MS",Arial,sans-serif}
   main{width:740px;min-height:480px;position:relative;padding:50px 44px 32px;background:
@@ -148,19 +176,46 @@ const style = `
   .quick b,.quick .box p{font-size:27px}
   .quick aside{font-size:23px}
   .quick footer{margin-top:18px}
+  main.duel{width:1280px;min-height:0;padding:25px 30px 29px;border:0;
+    background:radial-gradient(ellipse at 90% 0%,#304733 0%,transparent 55%),linear-gradient(140deg,#0c1817,#17241b);
+    box-shadow:inset 0 0 0 3px #ba9556,inset 0 0 0 8px #10201b,inset 0 0 0 9px #54482d}
+  .duel header{isolation:isolate;display:flex;align-items:center;height:265px;overflow:hidden;margin:0 0 15px;
+    padding:0 35px;border:1px solid #9d8050;border-radius:3px;
+    background:radial-gradient(ellipse at 87% 55%,#33453c,#0c1918 73%)}
+  .duel-heading{position:relative;width:100%;z-index:1}
+  .duel .brand{font-size:27px;padding:5px 12px}
+  .duel-series{margin-left:14px;color:#e6d3a6;font-size:25px;font-weight:bold}
+  .duel header p{color:#f1e5cb;font-size:36px;font-weight:bold;line-height:1.15;margin:18px 0 4px}
+  .duel h1{color:var(--accent);font-size:92px;letter-spacing:-.045em;text-wrap:initial;margin:0;max-width:780px;line-height:1.06}
+  .duel-art{position:absolute;right:0;top:0;width:420px;height:265px;background-size:1680px auto;background-repeat:no-repeat;
+    mask-image:linear-gradient(90deg,transparent,#000 27%)}
+  .duel-art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b1717a8,transparent 44%)}
+  .duel .blocks{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .duel .box{min-height:147px;gap:19px;padding:18px 20px;grid-template-columns:70px 1fr;
+    border:1px solid #977b4d;border-top:3px solid var(--accent);border-radius:4px;background:linear-gradient(133deg,#26382e,#14231e)}
+  .duel .badge{width:69px;height:69px;border-color:#a88a56;color:var(--accent);background:radial-gradient(circle,#3a4e3f,#1b2b26);border-radius:10px}
+  .duel .badge svg{width:43px;height:43px}
+  .duel b{font-size:33px;line-height:1.12;color:var(--accent)}
+  .duel .box p{font-size:29px;line-height:1.22;margin-top:7px;text-wrap:pretty}
+  .duel aside{display:flex;align-items:center;gap:14px;margin-top:13px;padding:12px 19px;
+    border:1px solid #b69358;border-radius:3px;background:linear-gradient(90deg,#61452e,#382c1c);font-size:26px;font-weight:700}
+  .duel aside svg{width:28px;height:28px;flex:none;color:#ffce78}
 `;
 
 try {
-  const page = await browser.newPage({ viewport: { width: 740, height: 1650 }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 1650 }, deviceScaleFactor: 1 });
   for (const poster of selected) {
-    await page.setContent(`<!doctype html><html lang="ru"><meta charset="utf-8"><style>${style}</style>
-      <main${poster.quick ? ' class="quick"' : ''}><header><span class="brand">NEW</span><div class="watermark">${icon(poster.icon)}</div>
+    const main = poster.illustrated ? duelLayout(poster) : `<main${poster.quick ? ' class="quick"' : ''}>
+      <header><span class="brand">NEW</span><div class="watermark">${icon(poster.icon)}</div>
       <h1>${esc(poster.title)}</h1><p>${esc(poster.subtitle)}</p></header>
       <div class="blocks">${blocks(poster.lines)}</div><footer><span>Справочник альянса NEW</span>${poster.quick ? '' : '<span>По материалам Madmoo</span>'}</footer>
-      </main></html>`);
+      </main>`;
+    await page.setContent(`<!doctype html><html lang="ru"><meta charset="utf-8"><style>${style}</style>${main}</html>`);
     const card = page.locator('main');
     const dimensions = await card.evaluate(node => ({ width: node.scrollWidth, height: node.offsetHeight }));
-    if (dimensions.width > 740 || dimensions.height > 1650) throw Error(poster.id + ' overflows ' + JSON.stringify(dimensions));
+    if (dimensions.width > (poster.illustrated ? 1280 : 740) || dimensions.height > 1650) {
+      throw Error(poster.id + ' overflows ' + JSON.stringify(dimensions));
+    }
     await card.screenshot({ path: fileURLToPath(new URL(poster.id + '.png', out)), animations: 'disabled' });
   }
   console.log('Rendered ' + selected.length + ' Russian posters');

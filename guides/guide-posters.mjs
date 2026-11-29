@@ -1,6 +1,6 @@
 import { create } from './guide-layout.mjs';
 import { diagrams, posters } from './poster-data.mjs?v=posters-1';
-import { quickEventPosters } from './quick-event-data.mjs?v=quick-events-1';
+import { quickEventPosters } from './quick-event-data.mjs?v=duel-illustrated-1';
 
 function link(text, href) {
   const anchor = create('a', '', text);
@@ -15,7 +15,7 @@ function transcript(line) {
 }
 
 function posterCard(poster) {
-  const url = './assets/posters/' + poster.id + '.png';
+  const url = './assets/posters/' + poster.id + '.png' + (poster.illustrated ? '?v=duel-illustrated-1' : '');
   const card = create('li', 'poster-card');
   const picture = link('', url);
   picture.className = 'poster-preview';
@@ -57,6 +57,7 @@ export function mountQuickEventPosters(page, route) {
   if (!matches.length) return;
 
   const section = create('section', 'guide-posters quick-event-posters');
+  if (route === 'alliance-duel') section.classList.add('duel-day-posters');
   const heading = create('h3', '', route === 'alliance-duel' ? 'Дуэль по дням' : 'Короткая шпаргалка');
   heading.id = 'quick-event-heading';
   section.setAttribute('aria-labelledby', heading.id);

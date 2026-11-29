@@ -339,6 +339,7 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
   margin: 0;
 }
 .poster-grid-first { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
+.duel-day-posters .poster-grid-first { max-width: none; }
 .poster-card {
   min-width: 0;
   overflow-wrap: anywhere;
