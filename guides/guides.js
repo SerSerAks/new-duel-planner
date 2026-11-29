@@ -1,5 +1,5 @@
 import { mountGiftCodes } from './gift-codes.mjs';
-import { articles, extraSearch, links, sections } from './articles.mjs';
+import { articles, extraSearch, links, sections } from './articles.mjs?v=tools-20261129';
 import { additions } from './details.mjs';
 import { plannerFor } from './planners.mjs';
 import { mountHome } from './home.mjs';
