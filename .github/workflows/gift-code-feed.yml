@@ -1,0 +1,31 @@
+name: Sync gift codes
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: gift-code-feed
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Read the public gift code list
+        run: python3 scripts/sync-gift-codes.py
+      - name: Publish changed gift codes
+        run: |
+          git add -- guides/gift-code-feed.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh LastAsylum.gg gift code feed'
+          git push origin HEAD:main
