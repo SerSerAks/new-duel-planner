@@ -8,6 +8,7 @@ import { mountAllianceDuel } from './alliance-duel.mjs';
 import { mountEventsCalendar } from './events-calendar.mjs';
 import { mountNewServer } from './new-server.mjs';
 import { mountProfile, profileAdvisory } from './profile.mjs';
+import { mountTools } from './quick-calculators.mjs';
 
 const get = id => document.getElementById(id);
 const results = get('results');
@@ -100,6 +101,10 @@ function articlePage(article) {
   const title = node('h2', 'article-title', article.title);
   title.tabIndex = -1;
   page.append(crumb, title, node('p', 'summary', article.description));
+  if (article.id === 'tools') {
+    mountTools(page);
+    return page;
+  }
   if (article.id === 'start-here') {
     page.append(get('welcome-article').content.cloneNode(true));
     const related = additions.get(article.id).related.map(id => [byId.get(id).title, '#/' + id]);

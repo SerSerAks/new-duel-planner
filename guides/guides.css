@@ -164,6 +164,19 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .roadmap-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-block: 12px; }
 .roadmap-controls input, .roadmap-controls select { max-width: 100%; padding: 8px; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 5px; }
 .roadmap-controls input { width: 7ch; }
+.tools-jump { margin: 0; }
+.tools-board [tabindex="-1"] { scroll-margin-top: 14px; }
+.tools-directory { display: grid; gap: 11px; margin: 0; }
+.tools-directory > div { border-top: 1px solid var(--border); padding-top: 10px; }
+.tools-directory dt { font-weight: 700; }
+.tools-directory dd { margin: 4px 0 0; line-height: 1.45; }
+.tools-calculators { display: grid; gap: 10px; }
+.tools-calculators h4 { margin: 0; color: var(--gold); }
+.tools-calculators .roadmap-controls { margin-bottom: 0; }
+.tools-calculators .duel-metrics { grid-template-columns: repeat(auto-fit, minmax(min(143px, 100%), 1fr)); }
+.roadmap-table.tools-table { min-width: 0; }
+.roadmap-table.tools-shields { min-width: 25rem; }
+.tools-table th[scope="row"] { white-space: nowrap; color: var(--text); }
 .roadmap-scroll { width: 100%; overflow-x: auto; margin-top: 8px; }
 .roadmap-table { border-collapse: collapse; width: 100%; min-width: 36rem; font-size: .9rem; }
 .roadmap-table th, .roadmap-table td { border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; padding: 8px; }

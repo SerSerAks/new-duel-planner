@@ -17,6 +17,7 @@
         <a href="./">Главная</a>
         <a href="#/my-account">Мой профиль</a>
         <a href="#/daily-checklist">Чек-лист</a>
+        <a href="#/tools">Инструменты</a>
         <a href="../">Дуэль</a>
         <a href="../squad-builder/">Отряды</a>
       </nav>
@@ -47,6 +48,7 @@
         <div class="home-actions">
           <a class="home-primary" href="#/start-here">Впервые в NEW</a>
           <a href="#/catalogue">Все гайды</a>
+          <a href="#/tools">Инструменты</a>
         </div>
       </div>
     </section>
@@ -127,6 +129,104 @@
         <p class="home-muted">День выделен по выбранному серверному времени. Перед тратами проверьте «Тему дня» в игре.</p>
         <ol id="home-week" class="home-week"></ol>
       </section>
+    </div>
+  </template>
+  <template id="tools-template">
+    <div class="daily-board tools-board">
+      <nav class="tools-jump home-actions" aria-label="На этой странице">
+        <button type="button" class="reset" data-tools-jump="tools-planners">Планировщики</button>
+        <button type="button" class="reset" data-tools-jump="tools-quick">Быстрые расчёты</button>
+        <button type="button" class="reset" data-tools-jump="tools-sources">Откуда данные</button>
+      </nav>
+
+      <p>Укажите дату открытия королевства, Святилище и ярус войск в <a href="#/my-account">моём профиле</a>. Данные хранятся в этом браузере. Календарь подставит дату открытия, а гайды с подсказками используют ваш уровень и мощь.</p>
+
+      <section class="home-card" aria-labelledby="tools-planners">
+        <h3 id="tools-planners" tabindex="-1">Планировщики</h3>
+        <dl class="tools-directory">
+          <div><dt><a href="../squad-builder/">Конструктор отряда</a></dt><dd>Подберите пятёрку и резерв, сравните роли, бонус фракции и навыки резерва.</dd></div>
+          <div><dt><a href="#/hero-planner">План прокачки героя</a></dt><dd>Введите стоимость улучшения, запас фрагментов или противоядия и доход за неделю. Калькулятор покажет, сколько ещё нужно накопить.</dd></div>
+          <div><dt><a href="#/sanctuary-planner">План развития Святилища</a></dt><dd>Проверьте, какие здания и звёзды нужны для следующего уровня и как спланировать стройку.</dd></div>
+          <div><dt><a href="../">Планировщик Дуэли альянсов</a></dt><dd>Посчитайте, сколько очков дадут ваши запасы в каждый день Дуэли.</dd></div>
+          <div><dt><a href="#/server-timeline">Календарь развития сервера</a></dt><dd>Рассчитайте даты открытий по возрасту королевства. Рубеж №431 и следующие эпохи собраны в гайде <a href="#/new-server">«Первые 60 дней»</a>.</dd></div>
+        </dl>
+      </section>
+
+      <h3 id="tools-quick" tabindex="-1">Быстрые расчёты</h3>
+      <div class="tools-calculators">
+        <section class="home-card" aria-labelledby="tools-dig-title">
+          <h4 id="tools-dig-title">Скорость раскопок альянса</h4>
+          <label class="roadmap-controls">Участники раскопок
+            <input id="tools-diggers" type="number" min="1" max="100" step="1" value="10" inputmode="numeric" required>
+          </label>
+          <dl class="duel-metrics" aria-live="polite">
+            <div><dt>До завершения</dt><dd><output for="tools-diggers" id="tools-dig-time"></output></dd></div>
+            <div><dt>Во сколько раз быстрее</dt><dd><output for="tools-diggers" id="tools-dig-speed"></output></dd></div>
+          </dl>
+          <p class="home-muted">Модель KMA основана на данных из файлов игры. Она берёт 2 часа для одного участника и делит это время на квадрат числа участников. Фактическое время видно на игровом таймере.</p>
+          <a href="#/alliance-boss-excavation">Босс и раскопки альянса</a>
+        </section>
+
+        <section class="home-card" aria-labelledby="tools-promotion-title">
+          <h4 id="tools-promotion-title">Повышение войск с T4 до T9</h4>
+          <label class="roadmap-controls">Площадки 10-го уровня для обучения T4
+            <input id="tools-grounds" type="number" min="1" max="3" step="1" value="3" inputmode="numeric" required>
+          </label>
+          <dl class="duel-metrics" aria-live="polite">
+            <div><dt>Войск T4 за цикл</dt><dd><output for="tools-grounds" id="tools-cycle"></output></dd></div>
+            <div><dt>Повысить партию до T9</dt><dd><output for="tools-grounds" id="tools-promotion"></output></dd></div>
+            <div><dt>Обучить столько же T9 с нуля</dt><dd><output for="tools-grounds" id="tools-training"></output></dd></div>
+            <div><dt>Экономия при готовых T4</dt><dd><output for="tools-grounds" id="tools-savings"></output></dd></div>
+          </dl>
+          <p class="home-muted">По модели KMA параллельное обучение T4 занимает около 10,5 часа за цикл. Время повышения показано для уже готовых T4, которых повышают по одному ярусу. Перед большой тратой в пятницу проверьте очки на небольшой партии в игре.</p>
+          <a href="#/troops">Войска, обучение и повышение</a>
+        </section>
+
+        <section class="home-card" aria-labelledby="tools-shield-title">
+          <h4 id="tools-shield-title">Цена часа защиты</h4>
+          <div class="roadmap-scroll" tabindex="0" role="region" aria-label="Таблица стоимости щитов">
+            <table class="roadmap-table tools-table tools-shields">
+              <thead><tr><th scope="col">Щит</th><th scope="col">Монеты альянса</th><th scope="col">Монет в час</th><th scope="col">Алмазы</th><th scope="col">Алмазов в час</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">8 ч</th><td>7 500</td><td>938</td><td>1 500</td><td>188</td></tr>
+                <tr><th scope="row">12 ч</th><td>9 900</td><td>825</td><td>2 500</td><td>208</td></tr>
+                <tr><th scope="row">24 ч</th><td>19 800</td><td>825</td><td>5 000</td><td>208</td></tr>
+                <tr><th scope="row">72 ч</th><td>—</td><td>—</td><td>12 000</td><td>167</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Щиты на 12 и 24 часа стоят одинаково за час в монетах альянса. Суточный удобно брать, когда нужна защита на весь день. Перед покупкой сверьте цену в магазине.</p>
+          <a href="#/resources">Ресурсы, звёзды и щиты</a>
+        </section>
+
+        <section class="home-card" aria-labelledby="tools-lure-title">
+          <h4 id="tools-lure-title">Бонус приманки в Сырной ловушке</h4>
+          <table class="roadmap-table tools-table">
+            <thead><tr><th scope="col">Внесено приманок</th><th scope="col">Бонус к урону сбора</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">15</th><td>+3%</td></tr>
+              <tr><th scope="row">20</th><td>+7%</td></tr>
+              <tr><th scope="row">25</th><td>+12%</td></tr>
+              <tr><th scope="row">30</th><td>+18%</td></tr>
+              <tr><th scope="row">35</th><td>+25%</td></tr>
+            </tbody>
+          </table>
+          <p class="home-muted">По справочнику KMA бонус приманки складывается с бонусом лидера сбора. R5 или игрок с титулом даёт ещё 5%, R4 даёт 2,5%.</p>
+          <a href="#/cheese-trap">Сырная ловушка</a>
+        </section>
+      </div>
+
+      <section class="home-card" aria-labelledby="tools-sources">
+        <h3 id="tools-sources" tabindex="-1">Откуда данные</h3>
+        <p>Нормы раскопок и тренировки, цены щитов и бонусы приманки взяты из справочника KMA. В планировщике Дуэли используются ставки NEW, сверенные по снимкам №431. Стоимость улучшения героя берите из игры.</p>
+        <p>Если расчёт расходится с тем, что показывает игра, передайте офицерам NEW снимок экрана с названием события и номером королевства.</p>
+        <p><a href="https://kma-alliance.github.io/#/tools">Источник расчётов и справочных значений: KMA</a></p>
+      </section>
+
+      <nav class="home-actions" aria-label="Соседние гайды">
+        <a href="#/time-zones">← Часовые пояса и сброс</a>
+        <a href="#/my-account">Мой профиль →</a>
+      </nav>
     </div>
   </template>
   <template id="gift-codes-template">
