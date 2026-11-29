@@ -127,6 +127,7 @@ export const links = {
   'hero-building': [['Плакат Madmoo о классах героев', 'https://madmoo.gg/plague/posters'], ['Снаряжение и порядок крафта', 'https://lastasylum.gg/ru/guides/equipment'], ['Как работают характеристики героев', 'https://madmoo.gg/plague/articles/hero-stats']],
   'team-comps': [['Экипировка по ролям и плакат NEW', '#/hero-building'], ['Конструктор отряда NEW', '../squad-builder/'], ['Правила фракций', 'https://lastasylum.gg/ru/heroes#factions']],
   research: [['Планер исследований на русском', 'https://lastasylum.gg/ru/research/planner']],
+  'server-timeline': [['Даты событий №431 и слоты Долины', '#/events-calendar']],
   'events-calendar': [['Русский справочник событий', 'https://wiki-last-asylum.com/ru/wiki/events']],
   'alliance-duel': [['Планировщик Дуэли NEW', '../']],
   'alliance-boss-excavation': [['Гайд по раскопкам на русском', 'https://lastasylum.gg/ru/guides/alliance-excavation']],

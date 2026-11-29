@@ -220,3 +220,7 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .events-catalogue { margin-top: 0; }
 .event-table th[scope=row] { min-width: 10rem; }
 .event-table td:first-child { white-space: normal; }
+.events-431 dt { font-weight: 700; }
+.events-431 dt small { display: block; color: var(--muted); font-weight: 400; }
+.events-431 dd ul { margin: 0; padding-left: 1.1em; }
+.events-431 dd li + li { margin-top: 3px; }

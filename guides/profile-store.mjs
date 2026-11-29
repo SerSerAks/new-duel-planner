@@ -1,5 +1,6 @@
 const key = 'new-home-profile-v1';
-export const defaults = { realm: '431', opened: '2026-11-10', offset: '-2' };
+export const kingdom431Opening = '2026-11-10';
+export const defaults = { realm: '431', opened: kingdom431Opening, offset: '-2' };
 export const offsets = { '-2': 'UTC−2', 0: 'UTC', 2: 'UTC+2', 3: 'UTC+3' };
 const dayMs = 86400000;
 const hourMs = 3600000;

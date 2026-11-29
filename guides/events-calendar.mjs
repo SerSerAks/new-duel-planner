@@ -1,4 +1,21 @@
-import { readProfile, serverClock } from './profile-store.mjs';
+import { kingdom431Opening, readProfile, serverClock } from './profile-store.mjs';
+import { calendarDate } from './planners.mjs';
+import { milestone431, timelineFor } from './new-server.mjs';
+
+const dateFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+export function eventDates431() {
+  const timeline = timelineFor(kingdom431Opening, '431');
+  const dates = new Map();
+  for (const item of timeline) {
+    if (item.kind === 'hero' || item.certainty !== milestone431) continue;
+    const date = calendarDate(kingdom431Opening, item.first);
+    if (date.getUTCFullYear() !== 2026) continue;
+    if (!dates.has(item.first)) dates.set(item.first, { date, items: [] });
+    dates.get(item.first).items.push(item);
+  }
+  return dates;
+}
 
 const schedule = [
   ['Воскресенье', 'Подготовка', 'Пройдите Викторину мудрости и проверьте новое окно Экспедиции. Сокола выполните заранее, награды оставьте на понедельник. Отправьте отряды на сбор к сбросу.', ['quiz', 'expedition']],
@@ -133,10 +150,29 @@ function eventTable(group, entries) {
   return section;
 }
 
+function renderDates431(list) {
+  for (const [day, { date, items }] of eventDates431()) {
+    const label = element('dt');
+    const time = element('time', dateFormat.format(date));
+    time.dateTime = date.toISOString().slice(0, 10);
+    label.append(time, element('small', day + '-й день'));
+    const events = element('dd');
+    const bullets = element('ul');
+    for (const item of items) {
+      const bullet = element('li');
+      bullet.append(item.route ? link(item.route, item.title) : item.title);
+      bullets.append(bullet);
+    }
+    events.append(bullets);
+    list.append(label, events);
+  }
+}
+
 export function mountEventsCalendar(page, articleTitles) {
   page.append(document.getElementById('events-calendar-template').content.cloneNode(true));
   const get = id => page.querySelector('#' + id);
   const profile = readProfile();
+  renderDates431(get('events-431-dates'));
   const week = get('events-week');
   for (const [weekday, phase, plan, routes] of schedule) {
     const card = element('li');
