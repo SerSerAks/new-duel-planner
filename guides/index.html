@@ -140,6 +140,7 @@
           <button class="reset" type="button" data-roadmap-jump="roadmap-turns-title">Главные вехи</button>
           <button class="reset" type="button" data-roadmap-jump="roadmap-weeks-title">План по этапам</button>
           <button class="reset" type="button" data-roadmap-jump="roadmap-heroes-title">Герои</button>
+          <button class="reset" type="button" id="roadmap-season-jump" data-roadmap-jump="roadmap-seasons-title" hidden>Сезоны №431</button>
           <button class="reset" type="button" data-roadmap-jump="roadmap-plan-title">План NEW</button>
           <button class="reset" type="button" data-roadmap-jump="roadmap-faq-title">Вопросы</button>
         </nav>
@@ -162,9 +163,11 @@
       <section class="home-card" aria-labelledby="roadmap-calendar-title">
         <h3 id="roadmap-calendar-title">Календарь открытий</h3>
         <p>«Ориентир» означает, что дата основана на наблюдениях. «Расчёт» привязан к дню недели. Итоговое время и допуск показывает игра.</p>
+        <p id="roadmap-431-note" hidden>Пометка «Рубеж №431» означает, что игровой день указан на карточке королевства №431. Календарная дата вычисляется по дате открытия из профиля. День открытия режима и время первого матча могут различаться.</p>
         <div class="roadmap-controls">
           <label for="roadmap-category">Показать</label>
           <select id="roadmap-category"><option value="">Все открытия</option></select>
+          <label id="roadmap-confirmed-option" hidden><input id="roadmap-confirmed" type="checkbox"> Только из Рубежа №431</label>
           <p id="roadmap-table-count" role="status"></p>
         </div>
         <div class="roadmap-scroll" tabindex="0" aria-label="Таблица календаря открытий">
@@ -182,7 +185,7 @@
           <li><strong>Пн с 8-го дня</strong><span>Ранний ориентир первой AvA. Внутрисерверный формат помогает отработать тематические дни и общие цели перед межсерверными матчами.</span></li>
           <li><strong>12–21</strong><span>Следите за регистрацией в Долину, Гонку за эликсиром и Каньон. Задания Сокола помогают собрать улики для Осады нежити.</span></li>
           <li><strong>27</strong><span>Ориентир первого Королевского переполоха. Победивший альянс получает трон, его лидер становится королём.</span></li>
-          <li><strong>Около 29</strong><span>В Монументе ожидается анонс KvK. Отдельно проверьте переход Дуэли и караванов на межсерверный формат.</span></li>
+          <li><strong>Около 29</strong><span>В Рубеже №431 анонс KvK и межсерверные караваны стоят на 29-м дне. Проверьте отдельно правила своей Дуэли и время первого боя KvK.</span></li>
           <li><strong>35–48</strong><span>Окно первого боя KvK по KMA. Уточните конкретную субботу, соперника и неделю набора очков.</span></li>
           <li><strong>50+</strong><span>Проверьте условия допуска и регистрацию в Лигу альянсов. Доступ по возрасту сам по себе не означает, что матч уже назначен.</span></li>
         </ol>
@@ -219,8 +222,33 @@
 
       <section class="home-card" aria-labelledby="roadmap-heroes-title">
         <h3 id="roadmap-heroes-title">Когда выходят UR-герои</h3>
-        <p>Шкала показывает ориентир первого появления по дорожной карте KMA. Пропуск, колесо и появление героя в обычном найме могут приходиться на разные дни. Сверяйте свой Рубеж и список Таверны.</p>
+        <p>Шкала объединяет Рубеж №431 и ориентиры KMA. Источник конкретного дня указан в календаре. Пропуск, колесо и появление героя в обычном найме могут приходиться на разные дни. Сверяйте свой Рубеж и список Таверны.</p>
         <ol class="roadmap-heroes" id="roadmap-heroes"></ol>
+      </section>
+
+      <section class="home-card" id="roadmap-seasons" aria-labelledby="roadmap-seasons-title" hidden>
+        <h3 id="roadmap-seasons-title">Сезонные вехи из Рубежа №431</h3>
+        <p>Отсчёт в каждой таблице начинается с первого дня соответствующего сезона. Календарные даты появятся, когда игра объявит начало сезона.</p>
+        <h4>Эра Возрождения</h4>
+        <dl class="daily-week">
+          <dt>День 1</dt><dd>Начало Эры, пробуждение Марлены и новые уровни достижений за урон по Скверне короля демонов.</dd>
+          <dt>День 8</dt><dd>Эксклюзивное оружие Даскала и Красной Леди.</dd>
+          <dt>День 15</dt><dd>Пробуждение Синтии и Шэдоу.</dd>
+          <dt>День 22</dt><dd>Эксклюзивное оружие Луи и Билли.</dd>
+          <dt>День 29</dt><dd>Пробуждение Анни и Джокера.</dd>
+          <dt>День 36</dt><dd>Эксклюзивное оружие Ульфрида и Зои.</dd>
+          <dt>День 57</dt><dd>Торговец-отшельник.</dd>
+          <dt>День 58</dt><dd>Высшая дуэль. В карточке указан турнир 16 королевств.</dd>
+        </dl>
+        <h4>Ледниковая эпоха</h4>
+        <dl class="daily-week">
+          <dt>День 1</dt><dd>Начало эпохи, новые звёзды эпиграфа Ворона и пробуждение Артура.</dd>
+          <dt>День 8</dt><dd>Эксклюзивное оружие Красной Леди.</dd>
+          <dt>День 15</dt><dd>Пробуждение Шэдоу.</dd>
+          <dt>День 22</dt><dd>Эксклюзивное оружие Билли.</dd>
+          <dt>День 29</dt><dd>Пробуждение Джокера.</dd>
+          <dt>День 36</dt><dd>Эксклюзивное оружие Зои.</dd>
+        </dl>
       </section>
 
       <section class="home-card" aria-labelledby="roadmap-plan-title">
@@ -257,13 +285,14 @@
       <section class="home-card" aria-labelledby="roadmap-faq-title">
         <h3 id="roadmap-faq-title">Короткие ответы</h3>
         <details open><summary>Что такое AvA и когда первая Дуэль?</summary><p>AvA называют Дуэль альянсов. По модели KMA ранний ориентир — первый понедельник с 8-го дня. Другой календарь приводит 18-й день. Подтверждение смотрите в карточке события. <a href="#/ava">Гайд по AvA</a></p></details>
-        <details><summary>Когда первый KvK?</summary><p>Около 29-го дня проверьте анонс Войны королевств. Для боя ожидайте одну из суббот в окне 35–48-го дня по модели KMA. Когда матч назначат, подтвердите дату и этапы по карточке события. <a href="#/kingdom-war">Гайд по Войне королевств</a></p></details>
+        <details><summary>Когда первый KvK?</summary><p>У №431 веха анонса Войны королевств стоит на 29-м дне. Для боя ожидайте одну из суббот в окне 35–48-го дня по модели KMA. Когда матч назначат, подтвердите дату и этапы по карточке события. <a href="#/kingdom-war">Гайд по Войне королевств</a></p></details>
         <details><summary>Где найти день королевства?</summary><p>Откройте Монумент. Если Монумент ещё недоступен, уточните день у R4/R5. В некоторых сторонних календарях отсчёт начинается с нуля. Сверяйтесь с Монументом и Рубежом.</p></details>
         <details><summary>Когда начинается Эра Возрождения?</summary><p>По опыту, описанному KMA, ориентир — дни 136–160. Королевства подключают группами. Анонс появляется примерно за 5 дней. <a href="#/era">Как устроена Эра</a></p></details>
       </section>
       <details class="references">
         <summary>Источники и расхождения</summary>
         <ul class="links">
+          <li>Игровые карточки Рубежа королевства №431, присланные 29 ноября 2026 года. Для №431 они имеют приоритет перед общей дорожной картой.</li>
           <li><a href="https://kma-alliance.github.io/#/new-server">Дорожная карта KMA</a> — ранние окна, очередь героев и наблюдения о первых матчах.</li>
           <li><a href="https://last-asylum-unofficial.co.uk/ServerAge">Server Age</a> даёт другие ориентиры для первой Дуэли и Эликсира. <a href="https://madmoo.gg/plague/guide/game-cycle">Madmoo</a> указывает ряд героев на более ранние дни.</li>
           <li><a href="https://wiki-last-asylum.com/en/wiki/royal-city">Королевский переполох и анонс KvK</a> и <a href="https://wiki-last-asylum.com/en/wiki/special-events">пороги особых событий</a>.</li>

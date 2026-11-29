@@ -49,6 +49,51 @@ const entries = [
   [136, 160, 'war', 'Эра Возрождения', 'Прогноз первого сезона по наблюдениям KMA. Королевства входят группами, в описании этого формата — по 32. Сезон может ограничивать создание новых персонажей. Смотрите анонс игры.', 'era', 'Ориентир'],
 ];
 
+const milestone431 = 'Рубеж №431';
+
+const overrides431 = new Map([
+  ['Гонка за эликсиром', [21, 'В Рубеже стоит 21-й день. Время регистрации, состав и бой смотрите в карточке события.']],
+  ['Завоевание каньона', [21, 'В Рубеже стоит 21-й день. Дату раунда и условия заявки смотрите в карточке события.']],
+  ['Сырная ловушка, уровень 5', [21, 'Максимальная сложность Похитителя сыра повышается до 5.']],
+  ['Харпер', [22, 'В Рубеже карточка называется «Боевой бард».']],
+  ['Первый Королевский переполох', [27, 'Рубеж показывает открытие на 27-й день. Час боя берите из карточки события.']],
+  ['Анонс Войны королевств', [29, 'На карточке Рубежа сказано, что война скоро начнётся. 29-й день — веха анонса. Подготовку и бой проверяйте в карточке KvK.']],
+  ['Даскал', [29, 'В Рубеже карточка называется «Охотник поля боя».']],
+  ['Сырная ловушка, уровень 6', [30, 'Максимальная сложность Похитителя сыра повышается до 6.']],
+  ['Красная Леди', [36, 'В Рубеже карточка называется «Багровая роза».']],
+  ['Ульфрид', [43, 'В Рубеже карточка называется «Клык судьбы».']],
+  ['Сырная ловушка, уровень 7', [45, 'Максимальная сложность Похитителя сыра повышается до 7.']],
+  ['Зоя', [57, 'В Рубеже карточка называется «Дух горы».']],
+  ['Сырная ловушка, уровень 8', [60, 'Максимальная сложность Похитителя сыра повышается до 8.']],
+  ['Луи', [64, 'В Рубеже карточка называется «Мощь освобождения».']],
+  ['Белл', [71, 'В Рубеже карточка называется «Целебный звездный звон».']],
+  ['Руны Ворона и постройка для них', [78, 'В Рубеже карточка называется «Эпиграф Ворона открыт».']],
+  ['Билли', [85, 'В Рубеже карточка называется «Кукловод».']],
+  ['Сырная ловушка, уровень 9', [90, 'Максимальная сложность Похитителя сыра повышается до 9.']],
+  ['Николь', [99, 'В Рубеже карточка называется «Королева огня».']],
+  ['Сырная ловушка, уровень 10', [120, 'Максимальная сложность Похитителя сыра повышается до 10.']],
+]);
+
+const additional431 = [
+  [21, 21, 'event', 'Охотничий бой', 'День открытия по Рубежу. Время запуска смотрите в игре и объявлениях альянса.', 'hunt-battle', milestone431],
+  [21, 21, 'war', 'Осада города VI', 'Рубеж показывает открытие осады города шестого уровня.', null, milestone431],
+  [29, 29, 'event', 'Межсерверный торговый обмен', 'Открываются торговые пути в другие королевства.', 'caravans', milestone431],
+];
+
+function kingdomEntries(realm) {
+  if (String(realm) !== '431') return entries;
+  return entries.flatMap(entry => {
+    const [, , kind, title, tip, route] = entry;
+    const override = overrides431.get(title);
+    if (!override) return [entry];
+    const [day, evidence] = override;
+    const name = title === 'Руны Ворона и постройка для них' ? 'Эпиграф Ворона' : title;
+    const note = kind === 'hero' ? [evidence, tip].join(' ') : evidence;
+    const row = [day, day, kind, name, note, route, milestone431];
+    return title === 'Сырная ловушка, уровень 5' ? [additional431[0], row, additional431[1]] : [row];
+  }).concat([additional431[2]]);
+}
+
 const periods = [[1, 7], [8, 14], [15, 28], [29, 60]];
 const category = { war: 'Войны и альянсы', event: 'События', hero: 'Герои' };
 const heroNames = new Set(['Марлена', 'Артур', 'Синтия', 'Шэдоу', 'Джокер', 'Анни', 'Харпер', 'Даскал', 'Красная Леди', 'Ульфрид', 'Зоя', 'Луи', 'Белл', 'Билли', 'Николь']);
@@ -57,9 +102,9 @@ export function firstWeekdayOnOrAfter(opened, day, weekday) {
   return day + (weekday - calendarDate(opened, day).getUTCDay() + 7) % 7;
 }
 
-export function timelineFor(opened) {
+export function timelineFor(opened, realm) {
   if (!calendarDate(opened, 1)) return [];
-  return entries.map(([from, to, kind, title, tip, route, certainty, weekday]) => {
+  return kingdomEntries(realm).map(([from, to, kind, title, tip, route, certainty, weekday]) => {
     const first = weekday === undefined ? from : firstWeekdayOnOrAfter(opened, from, weekday);
     let last = to === from ? first : to;
     if (weekday !== undefined && to !== from) {
@@ -80,6 +125,7 @@ function dateLabel(opened, item) {
 }
 
 function itemLink(item) {
+  if (!item.route) return document.createTextNode(item.title);
   const a = document.createElement('a');
   a.href = '#/' + item.route;
   a.textContent = item.title;
@@ -125,6 +171,12 @@ export function mountNewServer(page) {
   const age = get('roadmap-age');
   const categoryFilter = get('roadmap-category');
   const status = get('roadmap-status');
+  const confirmed = get('roadmap-confirmed');
+  const is431 = String(profile.realm) === '431';
+  get('roadmap-confirmed-option').hidden = !is431;
+  get('roadmap-seasons').hidden = !is431;
+  get('roadmap-season-jump').hidden = !is431;
+  get('roadmap-431-note').hidden = !is431;
   const clock = serverClock(new Date(), profile.offset);
   const savedAge = serverAge(profile.opened, clock.midnight);
   age.max = serverAge('2024-01-01', clock.midnight) ?? 5000;
@@ -133,8 +185,10 @@ export function mountNewServer(page) {
 
   function draw() {
     const current = serverAge(opened, clock.midnight);
-    const timeline = timelineFor(opened);
-    const filtered = timeline.filter(item => !categoryFilter.value || item.kind === categoryFilter.value);
+    const timeline = timelineFor(opened, profile.realm);
+    const filtered = timeline.filter(item =>
+      (!categoryFilter.value || item.kind === categoryFilter.value) &&
+      (!confirmed.checked || item.certainty === milestone431));
     const horizon = current + 14;
     const coming = timeline.filter(item => {
       if (item.last < current || item.first > horizon) return false;
@@ -147,7 +201,11 @@ export function mountNewServer(page) {
     const upcoming = get('roadmap-upcoming');
     upcoming.replaceChildren(...coming.map(item => {
       const line = document.createElement('li');
-      line.append(itemLink(item), ' · ' + dateLabel(opened, item));
+      const visible = item.weeklyWindow && item.first < current
+        ? { ...item, first: item.first + Math.ceil((current - item.first) / 7) * 7 }
+        : item;
+      line.append(itemLink(item), ' · ' + dateLabel(opened, visible));
+      if (item.certainty) line.append(' · ' + item.certainty);
       return line;
     }));
     get('roadmap-upcoming-empty').hidden = coming.length > 0;
@@ -175,6 +233,7 @@ export function mountNewServer(page) {
     draw();
   });
   categoryFilter.addEventListener('change', draw);
+  confirmed.addEventListener('change', draw);
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!opened) return;

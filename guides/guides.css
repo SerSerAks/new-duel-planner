@@ -175,3 +175,4 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .roadmap-heroes { list-style: none; padding: 0; margin: 10px 0 0; }
 .roadmap-heroes li { display: grid; grid-template-columns: minmax(6rem, 1fr) minmax(2rem, 1fr) max-content; gap: 10px; align-items: center; padding-block: 5px; }
 .roadmap-heroes meter { width: 100%; }
+.roadmap-controls input[type=checkbox] { width: auto; accent-color: var(--gold); }
