@@ -264,6 +264,12 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .hero-planner-summary tbody th { color: var(--text); font-weight: 500; }
 .hero-planner-summary tbody tr:nth-child(n + 3) { font-weight: 700; background: var(--panel); }
 .hero-planner-summary tbody tr:nth-child(n + 3) th { color: var(--gold); font-weight: inherit; }
+@media (max-width: 480px) {
+  .hero-planner-summary .roadmap-table { font-size: .78rem; }
+  .hero-planner-summary th, .hero-planner-summary td { padding-inline: 3px; }
+  .hero-planner-summary thead th:first-child { width: 27%; }
+  .hero-planner-summary thead th:nth-child(2) { width: 31%; }
+}
 .planner-result { min-width: 0; }
 .expanded-guide .roadmap-controls input[type="search"] { width: min(100%, 24rem); }
 .expanded-guide .guide-table + .guide-table { margin-top: 20px; }

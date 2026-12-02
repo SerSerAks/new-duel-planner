@@ -2,7 +2,7 @@ import { heroes } from '../squad-builder/model.mjs';
 import { heroCosts, sanctuaryStep } from './planner-costs.mjs';
 import { readProfile, serverAge, serverClock, offsets } from './profile-store.mjs';
 import { dateLabel, timelineFor } from './new-server.mjs?v=guides-expanded-1';
-import { catalogueTable, create } from './guide-layout.mjs?v=hero-planner-summary';
+import { catalogueTable, create } from './guide-layout.mjs?v=hero-planner-table';
 
 const format = new Intl.NumberFormat('ru-RU');
 const integer = (min, max, value, step = 1) => ({ type: 'number', min, max, step, value, required: true });
@@ -153,11 +153,11 @@ export function mountHeroInvestment() {
     const fragmentStock = stock(result.fragments, fragments, perWeek, 'нед.');
     const antidoteStock = stock(result.antidote, antidote, perDay, 'дн.', result);
     const summary = catalogueTable('Итог прокачки · ' + selected.name + ' (' + selected.rarity + ')',
-      ['Показатель', 'Фрагменты', 'Противоядие'], [
+      ['Расчёт', 'Фрагменты', 'Противоядие'], [
         ['Нужно', fragmentStock.required, antidoteStock.required],
         ['В запасе', fragmentStock.existing, antidoteStock.existing],
         ['Не хватает', fragmentStock.shortage, antidoteStock.shortage],
-        ['Срок накопления', fragmentStock.time, antidoteStock.time],
+        ['Срок', fragmentStock.time, antidoteStock.time],
       ], { rowHeaders: true });
     summary.classList.add('hero-planner-summary');
     const blocks = [summary];
