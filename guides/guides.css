@@ -252,6 +252,18 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 .guide-table caption { text-align: left; color: var(--text); font-weight: 700; margin-bottom: 6px; }
 .guide-table table { min-width: 25rem; }
 .guide-table td:first-child { white-space: normal; }
+.hero-planner-summary {
+  padding: clamp(6px, 2vw, 14px);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.hero-planner-summary .roadmap-table { min-width: 0; table-layout: fixed; }
+.hero-planner-summary caption { font-size: 1rem; }
+.hero-planner-summary th, .hero-planner-summary td { padding: 8px 4px; overflow-wrap: anywhere; }
+.hero-planner-summary tbody th { color: var(--text); font-weight: 500; }
+.hero-planner-summary tbody tr:nth-child(n + 3) { font-weight: 700; background: var(--panel); }
+.hero-planner-summary tbody tr:nth-child(n + 3) th { color: var(--gold); font-weight: inherit; }
 .planner-result { min-width: 0; }
 .expanded-guide .roadmap-controls input[type="search"] { width: min(100%, 24rem); }
 .expanded-guide .guide-table + .guide-table { margin-top: 20px; }

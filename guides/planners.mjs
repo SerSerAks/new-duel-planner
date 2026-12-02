@@ -1,4 +1,4 @@
-import { mountHeroInvestment, mountSanctuaryPlanner, mountServerCalendar, mountTimeConverter } from './full-planners.mjs?v=hero-planner-validation';
+import { mountHeroInvestment, mountSanctuaryPlanner, mountServerCalendar, mountTimeConverter } from './full-planners.mjs?v=hero-planner-summary';
 export { calendarDate } from './profile-store.mjs?v=guides-expanded-1';
 
 function field(label, options) {

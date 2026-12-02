@@ -2,7 +2,7 @@ import { heroes } from '../squad-builder/model.mjs';
 import { heroCosts, sanctuaryStep } from './planner-costs.mjs';
 import { readProfile, serverAge, serverClock, offsets } from './profile-store.mjs';
 import { dateLabel, timelineFor } from './new-server.mjs?v=guides-expanded-1';
-import { catalogueTable, create } from './guide-layout.mjs';
+import { catalogueTable, create } from './guide-layout.mjs?v=hero-planner-summary';
 
 const format = new Intl.NumberFormat('ru-RU');
 const integer = (min, max, value, step = 1) => ({ type: 'number', min, max, step, value, required: true });
@@ -132,14 +132,40 @@ export function mountHeroInvestment() {
     if (toStars < fromStars || toLevel < fromLevel) return [create('p', '', 'Цели должны быть не ниже текущих значений.')];
     const selected = heroes.find(entry => entry.id === hero);
     const result = heroCosts(fromStars, toStars, Math.max(1, fromLevel), toLevel);
-    const stock = (required, existing, income, period) => {
+    const stock = (required, existing, income, period, { estimated = false, partial = false } = {}) => {
       const missing = Math.max(0, required - existing);
-      return ' · не хватает ' + format.format(missing) + (missing && income ? ' · ' + Math.ceil(missing / income) + ' ' + period : '');
+      const estimate = estimated ? '≈ ' : '';
+      let shortage = missing ? estimate + format.format(missing) : '0';
+      let time = 'Хватает';
+      if (partial) {
+        shortage = 'Неизвестно';
+        time = 'Нет полной оценки';
+      } else if (missing > 0) {
+        time = income ? estimate + format.format(Math.ceil(missing / income)) + ' ' + period : 'Укажите доход';
+      }
+      return {
+        required: partial && required === 0 ? 'Неизвестно' : estimate + format.format(required) + (partial ? ' + неизвестно' : ''),
+        existing: format.format(existing),
+        shortage,
+        time,
+      };
     };
-    const blocks = [metric('Герой', selected.name + ' · ' + selected.rarity),
-      metric('Фрагменты по справочной шкале', format.format(result.fragments) + stock(result.fragments, fragments, perWeek, 'нед.')),
-      metric('Противоядие', (result.estimated ? '≈ ' : '') + format.format(result.antidote) +
-        (result.partial ? ' + неизвестные затраты на уровни 149–150' : '') + stock(result.antidote, antidote, perDay, 'дн.'))];
+    const fragmentStock = stock(result.fragments, fragments, perWeek, 'нед.');
+    const antidoteStock = stock(result.antidote, antidote, perDay, 'дн.', result);
+    const summary = catalogueTable('Итог прокачки · ' + selected.name + ' (' + selected.rarity + ')',
+      ['Показатель', 'Фрагменты', 'Противоядие'], [
+        ['Нужно', fragmentStock.required, antidoteStock.required],
+        ['В запасе', fragmentStock.existing, antidoteStock.existing],
+        ['Не хватает', fragmentStock.shortage, antidoteStock.shortage],
+        ['Срок накопления', fragmentStock.time, antidoteStock.time],
+      ], { rowHeaders: true });
+    summary.classList.add('hero-planner-summary');
+    const blocks = [summary];
+    if (result.partial) {
+      const first = Math.max(149, fromLevel + 1);
+      const missingLevels = first === toLevel ? 'уровня ' + first : 'уровней ' + first + '–' + toLevel;
+      blocks.push(create('p', '', 'В справочнике нет затрат противоядия для ' + missingLevels + '.'));
+    }
     if (selected.rarity === 'UR' && toStars >= 8 && toLevel >= 30) blocks.push(create('p', '', 'Проверьте, открылся ли навык резерва у выбранного героя.'));
     const city = Number(readProfile().sanctuary);
     const cap = city >= 5 ? city * 5 : city === 4 ? 15 : 5;
