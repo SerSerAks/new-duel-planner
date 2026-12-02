@@ -340,8 +340,28 @@ footer { border-top: 1px solid var(--border); margin: 30px 0 26px; padding-top: 
 }
 .poster-grid-first { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
 .duel-day-posters .poster-grid-first { max-width: none; }
-.hero-skill-posters .poster-grid-first { max-width: none; }
-.hero-skill-posters .quick-event-choice { margin-top: 12px; }
+.hero-skill-posters .poster-card { margin-top: 12px; }
+.hero-skill-position { text-align: center; }
+.hero-skill-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.hero-skill-controls > * {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 6px 3px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--gold);
+  font: inherit;
+  font-size: .875rem;
+  text-align: center;
+}
+.hero-skill-controls > button:disabled { opacity: .46; cursor: default; }
+.hero-skill-controls > button:not(:disabled):hover { border-color: var(--gold); }
 .poster-card {
   min-width: 0;
   overflow-wrap: anywhere;

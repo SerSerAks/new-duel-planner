@@ -21,8 +21,7 @@ function transcript(line) {
 }
 
 function posterCard(poster) {
-  const folder = poster.folder || 'posters';
-  const url = './assets/' + folder + '/' + poster.id + '.png' + (poster.illustrated ? '?v=duel-illustrated-1' : '');
+  const url = './assets/posters/' + poster.id + '.png' + (poster.illustrated ? '?v=duel-illustrated-1' : '');
   const card = create('li', 'poster-card');
   const picture = link('', url);
   picture.className = 'poster-preview';
@@ -40,7 +39,7 @@ function posterCard(poster) {
   const heading = create('h4', '', poster.title);
   const actions = create('div', 'poster-card-links');
   const download = link('Скачать PNG', url);
-  download.download = poster.filename || 'new-' + poster.id + '.png';
+  download.download = 'new-' + poster.id + '.png';
   download.setAttribute('aria-label', 'Скачать памятку «' + poster.title + '» в PNG');
   actions.append(download);
   if (poster.source) {
@@ -68,25 +67,56 @@ export function mountHeroSkillPosters(page) {
   heading.id = 'hero-skills-title';
   section.setAttribute('aria-labelledby', heading.id);
   const hint = create('p', 'article-copy', 'Начните с шага 1 и доведите четыре навыка до указанного уровня. Дальше идите по номерам шагов. Нажмите на баннер, чтобы открыть его в полном размере.');
-  const label = create('label', 'quick-event-choice', 'Выберите героя');
-  const select = create('select', '');
-  const list = create('ul', 'poster-grid poster-grid-first');
-  const cards = skillPosterIds.map(id => {
-    const hero = heroById.get(id);
-    select.add(new Option(hero.name, id));
-    return {
-      id,
-      folder: 'hero-skills',
-      title: hero.name,
-      subtitle: 'порядок прокачки навыков и целевые уровни',
-      filename: 'NEW — Навыки — ' + hero.name + '.png',
-    };
+  const card = create('div', 'poster-card');
+  const picture = create('a', 'poster-preview');
+  picture.target = '_blank';
+  picture.rel = 'noopener';
+  const image = create('img', '');
+  image.width = 1600;
+  image.height = 1000;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  picture.append(image);
+
+  const content = create('div', 'poster-card-content');
+  const status = create('h4', 'hero-skill-position');
+  status.setAttribute('aria-live', 'polite');
+  const controls = create('div', 'hero-skill-controls');
+  const previous = create('button', '', '← Назад');
+  const next = create('button', '', 'Дальше →');
+  previous.type = 'button';
+  next.type = 'button';
+  const download = create('a', '', 'Скачать PNG');
+  controls.append(previous, download, next);
+  content.append(status, controls);
+  card.append(picture, content);
+
+  let index = 0;
+  function showBanner() {
+    const id = skillPosterIds[index];
+    const name = heroById.get(id).name;
+    const url = './assets/hero-skills/' + id + '.png';
+    picture.href = url;
+    picture.setAttribute('aria-label', 'Открыть баннер «' + name + '» в полном размере');
+    image.alt = name + ' — порядок прокачки навыков и целевые уровни';
+    image.src = url;
+    status.textContent = name + ' · ' + (index + 1) + ' из ' + skillPosterIds.length;
+    download.href = url;
+    download.download = 'NEW — Навыки — ' + name + '.png';
+    download.setAttribute('aria-label', 'Скачать PNG: ' + name);
+    previous.disabled = index === 0;
+    next.disabled = index === skillPosterIds.length - 1;
+  }
+  previous.addEventListener('click', () => {
+    index -= 1;
+    showBanner();
   });
-  const showSelected = () => list.replaceChildren(posterCard(cards[select.selectedIndex]));
-  select.addEventListener('change', showSelected);
-  label.append(select);
-  showSelected();
-  section.append(heading, hint, label, list);
+  next.addEventListener('click', () => {
+    index += 1;
+    showBanner();
+  });
+  showBanner();
+  section.append(heading, hint, card);
   page.append(section);
 }
 
