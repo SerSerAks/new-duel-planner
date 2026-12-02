@@ -1,6 +1,12 @@
 import { create } from './guide-layout.mjs';
 import { diagrams, posters } from './poster-data.mjs?v=posters-1';
 import { quickEventPosters } from './quick-event-data.mjs?v=duel-illustrated-1';
+import { byId as heroById } from '../squad-builder/model.mjs';
+
+const skillPosterIds = [
+  'marlena', 'zoya', 'arthur', 'daskal', 'harper', 'red-lady', 'cynthia', 'louis',
+  'shadow', 'bell', 'ulfrid', 'billy', 'joker', 'annie', 'nicole',
+];
 
 function link(text, href) {
   const anchor = create('a', '', text);
@@ -15,7 +21,8 @@ function transcript(line) {
 }
 
 function posterCard(poster) {
-  const url = './assets/posters/' + poster.id + '.png' + (poster.illustrated ? '?v=duel-illustrated-1' : '');
+  const folder = poster.folder || 'posters';
+  const url = './assets/' + folder + '/' + poster.id + '.png' + (poster.illustrated ? '?v=duel-illustrated-1' : '');
   const card = create('li', 'poster-card');
   const picture = link('', url);
   picture.className = 'poster-preview';
@@ -33,7 +40,7 @@ function posterCard(poster) {
   const heading = create('h4', '', poster.title);
   const actions = create('div', 'poster-card-links');
   const download = link('Скачать PNG', url);
-  download.download = 'new-' + poster.id + '.png';
+  download.download = poster.filename || 'new-' + poster.id + '.png';
   download.setAttribute('aria-label', 'Скачать памятку «' + poster.title + '» в PNG');
   actions.append(download);
   if (poster.source) {
@@ -42,14 +49,45 @@ function posterCard(poster) {
     actions.append(source);
   }
 
-  const text = create('details', 'poster-transcript');
-  text.append(create('summary', '', 'Текст памятки'));
-  const lines = create('ul', 'poster-transcript-lines');
-  for (const line of poster.lines) lines.append(create('li', '', transcript(line)));
-  text.append(lines);
-  content.append(heading, actions, text);
+  content.append(heading, actions);
+  if (poster.lines?.length) {
+    const text = create('details', 'poster-transcript');
+    text.append(create('summary', '', 'Текст памятки'));
+    const lines = create('ul', 'poster-transcript-lines');
+    for (const line of poster.lines) lines.append(create('li', '', transcript(line)));
+    text.append(lines);
+    content.append(text);
+  }
   card.append(picture, content);
   return card;
+}
+
+export function mountHeroSkillPosters(page) {
+  const section = create('section', 'guide-posters hero-skill-posters');
+  const heading = create('h3', '', 'Порядок прокачки навыков');
+  heading.id = 'hero-skills-title';
+  section.setAttribute('aria-labelledby', heading.id);
+  const hint = create('p', 'article-copy', 'Начните с шага 1 и доведите четыре навыка до указанного уровня. Дальше идите по номерам шагов. Нажмите на баннер, чтобы открыть его в полном размере.');
+  const label = create('label', 'quick-event-choice', 'Выберите героя');
+  const select = create('select', '');
+  const list = create('ul', 'poster-grid poster-grid-first');
+  const cards = skillPosterIds.map(id => {
+    const hero = heroById.get(id);
+    select.add(new Option(hero.name, id));
+    return {
+      id,
+      folder: 'hero-skills',
+      title: hero.name,
+      subtitle: 'порядок прокачки навыков и целевые уровни',
+      filename: 'NEW — Навыки — ' + hero.name + '.png',
+    };
+  });
+  const showSelected = () => list.replaceChildren(posterCard(cards[select.selectedIndex]));
+  select.addEventListener('change', showSelected);
+  label.append(select);
+  showSelected();
+  section.append(heading, hint, label, list);
+  page.append(section);
 }
 
 export function mountQuickEventPosters(page, route) {

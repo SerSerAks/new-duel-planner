@@ -13,7 +13,7 @@ import { mountTools } from './quick-calculators.mjs';
 import { mountExpanded } from './expanded-guides.mjs?v=kingdom-431-nov29';
 import { mountGuideMaps, mountGuideVisuals } from './guide-visuals.mjs?v=guide-visuals-2';
 import { expandedContent } from './expanded-content.mjs';
-import { mountGuidePosters, mountQuickEventPosters } from './guide-posters.mjs?v=duel-illustrated-1';
+import { mountGuidePosters, mountHeroSkillPosters, mountQuickEventPosters } from './guide-posters.mjs?v=hero-skills-1';
 
 const get = id => document.getElementById(id);
 const results = get('results');
@@ -106,6 +106,12 @@ function articlePage(article) {
   const title = node('h2', 'article-title', article.title);
   title.tabIndex = -1;
   page.append(crumb, title, node('p', 'summary', article.description));
+  if (article.id === 'hero-building') mountHeroSkillPosters(page);
+  if (article.id === 'hero-tier-list' || article.id === 'hero-planner') {
+    const nav = node('div', 'home-actions');
+    nav.append(anchor('Порядок прокачки навыков · 15 героев', '#/hero-building'));
+    page.append(nav);
+  }
   mountQuickEventPosters(page, article.id);
   mountGuideMaps(page, article.id);
   if (article.id === 'tools') {
