@@ -1,8 +1,8 @@
 import { mountGiftCodes } from './gift-codes.mjs';
 import { articles, extraSearch, links, sections } from './articles.mjs?v=cheese-trap-schedule';
 import { additions } from './details.mjs';
-import { mountLiveClocks } from './full-planners.mjs';
-import { plannerFor } from './planners.mjs?v=guides-expanded-1';
+import { mountLiveClocks } from './full-planners.mjs?v=hero-planner-validation';
+import { plannerFor } from './planners.mjs?v=hero-planner-validation';
 import { mountHome } from './home.mjs?v=home-and-profile';
 import { mountChecklist } from './checklist.mjs';
 import { mountAllianceDuel } from './alliance-duel.mjs';

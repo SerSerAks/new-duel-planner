@@ -8,6 +8,16 @@ const format = new Intl.NumberFormat('ru-RU');
 const integer = (min, max, value, step = 1) => ({ type: 'number', min, max, step, value, required: true });
 const date = value => ({ type: 'date', value, min: '2024-01-01', max: '2099-12-31', required: true });
 
+function fieldError(input) {
+  const { badInput, valueMissing, rangeUnderflow, rangeOverflow, stepMismatch } = input.validity;
+  if (badInput) return 'введите корректное значение';
+  if (valueMissing) return 'заполните поле';
+  const limit = value => input.type === 'number' ? format.format(Number(value)) : value;
+  if (rangeUnderflow || rangeOverflow) return 'допустимо от ' + limit(input.min) + ' до ' + limit(input.max);
+  if (stepMismatch) return Number(input.step) === 1 ? 'введите целое число' : 'введите значение с шагом ' + limit(input.step);
+  return 'проверьте значение';
+}
+
 function formSection(title, intro, controls, compute) {
   const form = create('form', 'inline-planner');
   const grid = create('div', 'profile-fields');
@@ -22,14 +32,23 @@ function formSection(title, intro, controls, compute) {
     } else Object.assign(input, options);
     wrapper.append(input);
     grid.append(wrapper);
-    return [key, input];
+    return { key, label, input };
   });
   function update() {
-    if (!fields.every(([, input]) => input.validity.valid)) {
-      result.textContent = 'Проверьте значения в полях.';
+    const errors = [];
+    for (const { label, input } of fields) {
+      if (input.validity.valid) {
+        input.removeAttribute('aria-invalid');
+      } else {
+        input.setAttribute('aria-invalid', 'true');
+        errors.push(create('p', '', label + ' — ' + fieldError(input) + '.'));
+      }
+    }
+    if (errors.length) {
+      result.replaceChildren(...errors);
       return;
     }
-    const values = Object.fromEntries(fields.map(([key, input]) => [key, input.type === 'number' ? input.valueAsNumber : input.value]));
+    const values = Object.fromEntries(fields.map(({ key, input }) => [key, input.type === 'number' ? input.valueAsNumber : input.value]));
     result.replaceChildren(...compute(values));
   }
   form.append(create('h3', '', title), create('p', '', intro), grid, result);
@@ -103,16 +122,16 @@ export function mountSanctuaryPlanner() {
 
 export function mountHeroInvestment() {
   const choices = heroes.map(hero => [hero.id, hero.name]);
-  const form = formSection('Прокачка по уровням и звёздам', 'Выберите героя и цель. Введите запасы и обычный доход для оценки срока. Для звёзд используйте шаг 0,2.', {
+  const form = formSection('Прокачка по уровням и звёздам', 'Выберите героя и цель. Для героя без прокачки можно указать текущий уровень 0. Для звёзд используйте шаг 0,2. Чтобы оценить срок, укажите запасы и обычный доход.', {
     hero: ['Герой', { choices, value: 'arthur' }],
     fromStars: ['Текущие звёзды', integer(0, 10, 2, .2)], toStars: ['Целевые звёзды', integer(0, 10, 8, .2)],
-    fromLevel: ['Текущий уровень', integer(1, 150, 30)], toLevel: ['Целевой уровень', integer(1, 150, 60)],
+    fromLevel: ['Текущий уровень', integer(0, 150, 30)], toLevel: ['Целевой уровень', integer(1, 150, 60)],
     fragments: ['Фрагменты в запасе', integer(0, 100000, 0)], perWeek: ['Фрагменты в неделю', integer(0, 100000, 0)],
     antidote: ['Противоядие в запасе', integer(0, 1000000000000, 0)], perDay: ['Противоядие в день', integer(0, 1000000000000, 0)],
   }, ({ hero, fromStars, toStars, fromLevel, toLevel, fragments, perWeek, antidote, perDay }) => {
     if (toStars < fromStars || toLevel < fromLevel) return [create('p', '', 'Цели должны быть не ниже текущих значений.')];
     const selected = heroes.find(entry => entry.id === hero);
-    const result = heroCosts(fromStars, toStars, fromLevel, toLevel);
+    const result = heroCosts(fromStars, toStars, Math.max(1, fromLevel), toLevel);
     const stock = (required, existing, income, period) => {
       const missing = Math.max(0, required - existing);
       return ' · не хватает ' + format.format(missing) + (missing && income ? ' · ' + Math.ceil(missing / income) + ' ' + period : '');
