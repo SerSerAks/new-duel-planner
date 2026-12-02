@@ -13,7 +13,7 @@ import { mountTools } from './quick-calculators.mjs';
 import { mountExpanded } from './expanded-guides.mjs?v=kingdom-431-nov29';
 import { mountGuideMaps, mountGuideVisuals } from './guide-visuals.mjs?v=guide-visuals-2';
 import { expandedContent } from './expanded-content.mjs';
-import { mountGuidePosters, mountHeroSkillPosters, mountQuickEventPosters } from './guide-posters.mjs?v=hero-skills-2';
+import { mountGuidePosters, mountHeroSkillPosters, mountQuickEventPosters } from './guide-posters.mjs?v=hero-skills-3';
 
 const get = id => document.getElementById(id);
 const results = get('results');
