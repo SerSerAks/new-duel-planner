@@ -1,6 +1,6 @@
 import { mountGiftCodes } from './gift-codes.mjs';
-import { articles, extraSearch, links, sections } from './articles.mjs?v=cheese-trap-schedule';
-import { additions } from './details.mjs';
+import { articles, extraSearch, links, sections } from './articles.mjs?v=crystal-valley-v2';
+import { additions } from './details.mjs?v=crystal-valley-v2';
 import { mountLiveClocks } from './full-planners.mjs?v=hero-planner-table';
 import { plannerFor } from './planners.mjs?v=hero-planner-table';
 import { mountHome } from './home.mjs?v=home-and-profile';
@@ -10,9 +10,9 @@ import { mountEventsCalendar } from './events-calendar.mjs?v=cheese-trap-schedul
 import { mountNewServer } from './new-server.mjs?v=guides-expanded-1';
 import { mountProfile, profileAdvisory } from './profile.mjs';
 import { mountTools } from './quick-calculators.mjs';
-import { mountExpanded } from './expanded-guides.mjs?v=kingdom-431-nov29';
+import { mountExpanded } from './expanded-guides.mjs?v=crystal-valley-v2';
 import { mountGuideMaps, mountGuideVisuals } from './guide-visuals.mjs?v=guide-visuals-2';
-import { expandedContent } from './expanded-content.mjs';
+import { expandedContent } from './expanded-content.mjs?v=crystal-valley-v2';
 import { mountGuidePosters, mountHeroSkillPosters, mountQuickEventPosters } from './guide-posters.mjs?v=hero-skills-3';
 
 const get = id => document.getElementById(id);

@@ -1,5 +1,5 @@
-import { expandedContent } from './expanded-content.mjs?v=kingdom-431-nov29';
-import { expandedTables } from './expanded-tables.mjs?v=kingdom-431-nov29';
+import { expandedContent } from './expanded-content.mjs?v=crystal-valley-v2';
+import { expandedTables } from './expanded-tables.mjs?v=crystal-valley-v2';
 import { create, catalogueTable } from './guide-layout.mjs';
 import { fragmentsPerStar, sanctuaryStep, sanctuaryUnlocks } from './planner-costs.mjs';
 import { quizBank } from './quiz-bank.mjs';
@@ -129,6 +129,30 @@ function derivedTables(id) {
   return [];
 }
 
+function crystalSkillScreens() {
+  const section = create('section', 'home-card');
+  const grid = create('div', 'crystal-skill-screens');
+  const screens = [
+    ['01-hunt', 'Уровень 1 · Справа, охота на крыс'],
+    ['02-march', 'Уровень 2 · Справа, быстрый марш'],
+    ['03-capture', 'Уровень 3 · Слева, захват скопления'],
+    ['04-paths', 'Уровень 4 · Слева добыча, справа пещера'],
+    ['05-mining', 'Уровень 5 · Справа, ускорение сбора'],
+  ];
+  for (const [file, caption] of screens) {
+    const figure = create('figure');
+    const link = create('a');
+    link.href = './assets/crystal-valley/' + file + '.webp';
+    const image = create('img');
+    Object.assign(image, { src: link.href, alt: caption, width: 498, height: 1080, loading: 'lazy' });
+    link.append(image);
+    figure.append(link, create('figcaption', '', caption));
+    grid.append(figure);
+  }
+  section.append(create('h3', '', 'Навыки в игровом меню'), grid);
+  return section;
+}
+
 export function mountExpanded(page, article) {
   const { id } = article;
   const sections = expandedContent.get(id) ?? [];
@@ -141,6 +165,7 @@ export function mountExpanded(page, article) {
     section.append(create('h3', '', title), create('p', 'article-copy', body));
     panel.append(section);
   }
+  if (id === 'crystal-valley') panel.append(crystalSkillScreens());
   panel.append(...extras);
   if (tables.length) {
     const section = create('section', 'home-card');
